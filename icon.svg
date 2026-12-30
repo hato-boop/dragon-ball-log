@@ -1,10 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="四星球">
+  <defs>
+    <radialGradient id="ball" cx="35%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="34%" stop-color="#FF9800"/>
+      <stop offset="72%" stop-color="#F57C00"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9800" stop-opacity="0.28"/>
+      <stop offset="72%" stop-color="#FF9800" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FF9800" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <rect width="512" height="512" rx="96" fill="#0B1018"/>
-  <circle cx="256" cy="256" r="190" fill="#141C27" stroke="#F57C00" stroke-width="14"/>
-  <circle cx="256" cy="256" r="132" fill="none" stroke="#00E676" stroke-width="6" opacity="0.7"/>
-  <circle cx="256" cy="256" r="76" fill="none" stroke="#00E676" stroke-width="5" opacity="0.5"/>
-  <path d="M256 66v380M66 256h380" stroke="#00E676" stroke-width="4" opacity="0.35"/>
-  <rect x="116" y="218" width="280" height="76" rx="38" fill="#F57C00"/>
-  <circle cx="256" cy="256" r="30" fill="#0B1018"/>
-  <path d="M256 118l14 34 36 4-27 24 8 36-31-19-31 19 8-36-27-24 36-4z" fill="#FFC107"/>
+  <circle cx="256" cy="256" r="226" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="190" fill="url(#ball)" stroke="#FFB74D" stroke-width="8"/>
+  <ellipse cx="190" cy="150" rx="82" ry="42" fill="#FFFFFF" opacity="0.28" transform="rotate(-28 190 150)"/>
+  <g fill="#D32F2F" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round">
+    <polygon points="205.0,162.0 215.6,190.4 245.9,191.7 222.1,210.6 230.3,239.8 205.0,223.0 179.7,239.8 187.9,210.6 164.1,191.7 194.4,190.4"/>
+    <polygon points="307.0,162.0 317.6,190.4 347.9,191.7 324.1,210.6 332.3,239.8 307.0,223.0 281.7,239.8 289.9,210.6 266.1,191.7 296.4,190.4"/>
+    <polygon points="205.0,264.0 215.6,292.4 245.9,293.7 222.1,312.6 230.3,341.8 205.0,325.0 179.7,341.8 187.9,312.6 164.1,293.7 194.4,292.4"/>
+    <polygon points="307.0,264.0 317.6,292.4 347.9,293.7 324.1,312.6 332.3,341.8 307.0,325.0 281.7,341.8 289.9,312.6 266.1,293.7 296.4,292.4"/>
+  </g>
 </svg>
