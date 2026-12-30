@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAGON BALL LOG</title>
-<meta name="description" content="ドラゴンボール原作全42巻のデータ分析・図鑑PWA">
+<meta name="description" content="ドラゴンボール原作全42巻＋超24巻のデータ分析・図鑑PWA">
 <meta name="theme-color" content="#0B1018">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -71,6 +71,7 @@ select,input[type=text],input[type=number]{width:100%;background:#0e1622;color:v
 .progress{height:7px;background:#1c2939;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}
 .spot{cursor:pointer}.spot text{fill:#dfffe9;font-size:11px;paint-order:stroke;stroke:#062b16;stroke-width:3px}
 .formtree{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arrow{color:var(--orange2)}
+.rankctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rankctl label{font-size:11px;color:var(--muted)}.medal{font-size:15px}.charrow:focus,.radarwrap:focus,.spot:focus{outline:2px solid var(--green);outline-offset:2px}.showmore{margin-top:10px}
 @media(max-width:390px){.htitle b{font-size:14px}.tabbtn{font-size:9px}.card{padding:12px}.volbig{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -78,7 +79,7 @@ select,input[type=text],input[type=number]{width:100%;background:#0e1622;color:v
 <body>
 <header><div class="hwrap">
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#141C27" stroke="#F57C00" stroke-width="2"/><rect x="10" y="18" width="28" height="12" rx="6" fill="#F57C00"/><circle cx="24" cy="24" r="4" fill="#0B1018"/><path d="M24 8l2 5-5-2 5-1z" fill="#FFC107"/></svg>
-<div class="htitle"><b>DRAGON BALL LOG</b><span>ドラゴンボール・ログ / PWA v1.0</span></div>
+<div class="htitle"><b>DRAGON BALL LOG</b><span>ドラゴンボール・ログ / PWA v2.0</span></div>
 <button class="iconbtn" id="searchBtn" aria-label="検索">⌕</button>
 <button class="iconbtn" id="settingsBtn" aria-label="設定">⚙</button>
 </div></header>
@@ -212,14 +213,143 @@ const QUESTIONS=[
 ["人生で一番大切にしたいのは？",[["成長し続けること","goku"],["家族や仲間との絆","gohan"],["自分の信念を貫くこと","vegeta"],["好奇心のままに探求すること","bulma"]]]
 ];
 const DIAG_INFO={goku:["サイヤ人・亀仙流","亀仙人","純粋な向上心と仲間を思う心を持つタイプ。困難を楽しみに変える力があります。"],gohan:["サイヤ人・学究派","ピッコロ","優しさと知性を併せ持ち、大切な人のために真の力を発揮するタイプです。"],vegeta:["サイヤ人・王子派","なし（独学）","誇り高く、自分の限界を超えることに情熱を燃やすタイプです。"],piccolo:["ナメック星人・参謀派","神様","冷静な分析力と深い包容力で、仲間を支えるタイプです。"],krillin:["地球人・亀仙流","亀仙人","機転とユーモアで場を和ませ、ピンチで意外な活躍をするタイプです。"],bulma:["地球人・科学派","なし（天才）","好奇心と行動力で、技術とアイデアで世界を動かすタイプです。"],roshi:["地球人・亀仙流","武泰斗","経験豊富で、楽しむことを忘れない達人タイプです。"],tenshinhan:["地球人・鶴仙流","鶴仙人","真面目で修行熱心、信念を貫くタイプです。"],kingkai:["神・界王派","なし","知識とユーモアで導く、頼れる相談役タイプです。"]};
+
+/* ===== Dragon Ball Super extension (progress 43-66 = Super vols.1-24) =====
+   Latest tankobon checked for Dec 2026: Super vol.24 (2025-04-04).
+   Power values in Super are estimates for relative comparison. */
+ARCS.push(["超・破壊神ビルス編",43,43],["超・復活のF編",44,44],["超・破壊神シャンパ編",45,46],["超・未来トランクス編",47,48],["超・宇宙サバイバル編",49,51],["超・銀河パトロール囚人編",52,56],["超・生存者グラノラ編",57,61],["超・スーパーヒーロー編",62,66]);
+VOLUMES.push(
+[43,"破壊神ビルス","超サイヤ人ゴッドとなりビルスと対峙する","地球・ビルス星","地球上空","—","神の領域への入口"],
+[44,"復活のフリーザ","ゴールデンフリーザと超サイヤ人ブルーの激突","地球","西の都近郊","—","第6宇宙との因縁"],
+[45,"破壊神シャンパ","第6・第7宇宙対抗試合が始まる","無名の惑星","特設リング","—","ヒットとの対戦"],
+[46,"宇宙対抗試合決着","界王拳ブルーとヒットの時とばしが交錯する","無名の惑星","特設リング","—","全王の登場"],
+[47,"未来からのSOS","ゴクウブラックと未来トランクスの戦い","未来の地球","荒廃した西の都","未来ブルマ","ザマスの謎"],
+[48,"合体ザマス","ベジットブルーと合体ザマスの決戦","未来の地球","荒廃した西の都","合体ザマス（消滅）","全王による消去"],
+[49,"力の大会へ","宇宙サバイバル編の代表選手が集まる","無の界","力の大会会場","—","身勝手の極意の兆し"],
+[50,"力の大会激闘","ジレンとの戦いで身勝手の極意が覚醒する","無の界","力の大会会場","—","第7宇宙の存亡"],
+[51,"宇宙サバイバル決着","17号の願いと力の大会の結末","無の界","力の大会会場","—","ブロリーとの出会いへ"],
+[52,"銀河パトロール囚人","モロの脱獄と銀河パトロールへの入隊","銀河刑務所・新ナメック星","新ナメック星","—","エネルギーを奪う能力"],
+[53,"モロの脅威","ベジータがヤードラット星で修行する","ヤードラット星・地球","地球","—","強制分離"],
+[54,"地球防衛戦","モロ軍との戦いとメルスの覚悟","地球","西の都近郊","メルス（消滅）","身勝手の極意完成へ"],
+[55,"身勝手の極意","悟空がモロを圧倒し、モロが地球と融合する","地球","地球全土","—","巨大元気玉"],
+[56,"銀河パトロール囚人決着","モロを倒し、グラノラの復讐が動き出す","地球・シリアル星","地球","モロ","宇宙一の戦士への願い"],
+[57,"生存者グラノラ","グラノラが宇宙一の戦士となり悟空たちを狙う","シリアル星","シリアル星の荒野","—","ヒータ一味の策謀"],
+[58,"グラノラとの死闘","身勝手の極意と我儘の極意がぶつかる","シリアル星","シリアル星の荒野","—","ガスの願い"],
+[59,"ガス覚醒","ガスが宇宙一となり三つ巴の戦いが激化する","シリアル星","シリアル星の荒野","—","バーダックの過去"],
+[60,"バーダックの記憶","悟空とベジータが新たな極意の使い方を探る","シリアル星","シリアル星の荒野","—","ブラックフリーザの影"],
+[61,"生存者グラノラ決着","ブラックフリーザが現れ戦いの格が変わる","シリアル星・ビルス星","シリアル星","エレク・ガス","フリーザへの対策"],
+[62,"スーパーヒーロー編開始","レッドリボン軍とガンマ1号・2号が動く","地球","レッドリボン軍基地","—","ピッコロの潜在能力"],
+[63,"オレンジピッコロ","ピッコロが新たな形態を得て戦う","地球","レッドリボン軍基地","—","セルマックス起動"],
+[64,"ビースト悟飯","悟飯ビーストとセルマックスの決戦","地球","レッドリボン軍基地","ガンマ2号・セルマックス","悟飯の最強形態"],
+[65,"スーパーヒーロー編決着","悟飯・ピッコロたちが地球を守り抜く","地球・ビルス星","レッドリボン軍基地","—","次の世代への継承"],
+[66,"未来への継承","悟空と悟飯の手合わせ、悟天とトランクスの前日譚","地球・ビルス星","ビルス星","—","最新刊24巻（2025年4月発売）"]);
+const _byId=id=>CHARS.find(c=>c.id===id);
+function _extend(id,power,forms,battles,relations,stats,moves){
+  const c=_byId(id); if(!c)return;
+  if(power)c.power.push(...power);
+  if(forms)c.forms.push(...forms);
+  if(battles)c.battles.push(...battles);
+  if(relations)c.relations.push(...relations);
+  if(stats)c.stats.push(...stats);
+  if(moves)c.moves.push(...moves.filter(m=>!c.moves.includes(m)));
+}
+/* [progress, base, max, alive, estimated, affiliation, form] */
+_extend("goku",
+ [[43,8e10,1.2e12,1,1,"Z戦士","超サイヤ人ゴッド"],[44,1e11,5e12,1,1,"Z戦士","超サイヤ人ブルー"],[46,1.2e11,5e13,1,1,"Z戦士","超サイヤ人ブルー界王拳"],[48,2e11,8e12,1,1,"Z戦士","超サイヤ人ブルー"],[50,4e11,3e14,1,1,"Z戦士","身勝手の極意・兆"],[51,5e11,8e14,1,1,"Z戦士","身勝手の極意"],[52,6e11,9e14,1,1,"銀河パトロール","身勝手の極意・兆"],[55,8e11,2e15,1,1,"銀河パトロール","身勝手の極意"],[58,9e11,2.5e15,1,1,"Z戦士","身勝手の極意"],[61,1e12,3e15,1,1,"Z戦士","身勝手の極意"],[66,1.1e12,3.5e15,1,1,"Z戦士","身勝手の極意"]],
+ [["超サイヤ人ゴッド",43],["超サイヤ人ブルー",44],["超サイヤ人ブルー界王拳",46],["身勝手の極意・兆",50],["身勝手の極意",51]],
+ [[43,"ビルスと対戦"],[44,"ゴールデンフリーザと対戦"],[46,"ヒットと対戦"],[48,"合体ザマスと対戦"],[51,"ジレンと決戦"],[56,"モロを撃破"],[61,"ガス・グラノラと共闘"],[66,"ビースト悟飯と手合わせ"]],
+ [[43,"ビルスの好敵手"],[44,"ウイスの弟子"]],[[51,28,2,2],[56,32,2,2],[66,36,2,2]],["身勝手の極意","破壊の力"]);
+_extend("vegeta",
+ [[43,7e10,4e12,1,1,"Z戦士","超サイヤ人2（怒り）"],[44,9e10,4.5e12,1,1,"Z戦士","超サイヤ人ブルー"],[48,1.8e11,7e12,1,1,"Z戦士","超サイヤ人ブルー"],[51,4e11,2e14,1,1,"Z戦士","超サイヤ人ブルー進化"],[53,5e11,8e13,1,1,"銀河パトロール","超サイヤ人ブルー"],[56,6e11,1.2e14,1,1,"銀河パトロール","超サイヤ人ブルー"],[58,8e11,2e15,1,1,"Z戦士","我儘の極意"],[61,9e11,2.4e15,1,1,"Z戦士","我儘の極意"],[66,1e12,2.8e15,1,1,"Z戦士","我儘の極意"]],
+ [["超サイヤ人ブルー",44],["超サイヤ人ブルー進化",51],["我儘の極意",58]],
+ [[43,"ビルスに挑む"],[44,"フリーザと対戦"],[51,"破壊神トッポを撃破"],[56,"モロと対戦"],[61,"ガスと死闘"]],
+ [[44,"ウイスの弟子"]],[[51,18,2,2],[56,21,2,2],[66,24,2,2]],["我儘の極意","強制分離","ガンマバーストフラッシュ"]);
+_extend("gohan",
+ [[44,5e10,5e11,1,1,"Z戦士","潜在能力解放"],[51,8e10,8e12,1,1,"Z戦士","潜在能力解放"],[56,1e11,1e13,1,1,"Z戦士","潜在能力解放"],[64,3e11,8e15,1,1,"Z戦士","ビースト"],[66,3.5e11,9e15,1,1,"Z戦士","ビースト"]],
+ [["ビースト",64]],[[51,"力の大会に参加"],[56,"モロ軍と戦闘"],[64,"セルマックスを撃破"],[66,"悟空と手合わせ"]],
+ [[64,"パンの父"]],[[51,9,1,1],[64,12,1,1],[66,13,1,1]],["魔貫光殺砲","ビースト"]);
+_extend("piccolo",
+ [[44,2e10,2e10,0,1,"Z戦士","通常"],[45,2e10,2e10,1,1,"Z戦士","通常"],[51,5e10,5e10,1,1,"Z戦士","通常"],[56,8e10,8e10,1,1,"Z戦士","通常"],[63,1e11,5e15,1,1,"Z戦士","オレンジピッコロ"],[66,1.2e11,5.5e15,1,1,"Z戦士","オレンジピッコロ"]],
+ [["潜在能力解放",62],["オレンジピッコロ",63]],
+ [[44,"フリーザ軍と戦い死亡"],[51,"力の大会に参加"],[64,"セルマックスと戦闘"]],
+ [[62,"パンの師匠"]],[[51,10,2,2],[64,13,3,3]],["オレンジピッコロ"]);
+_extend("freeza",
+ [[44,8e10,4e12,0,1,"フリーザ軍","ゴールデンフリーザ"],[49,1e11,5e12,1,1,"フリーザ軍","ゴールデンフリーザ"],[51,1.5e11,8e12,1,1,"フリーザ軍","ゴールデンフリーザ"],[61,5e11,1.2e16,1,1,"フリーザ軍","ブラックフリーザ"],[66,5e11,1.2e16,1,1,"フリーザ軍","ブラックフリーザ"]],
+ [["ゴールデンフリーザ",44],["ブラックフリーザ",61]],
+ [[44,"復活し地球を襲撃"],[51,"力の大会で共闘"],[61,"ガスとエレクを一撃で倒す"]],
+ [[49,"悟空と一時共闘"]],[[51,14,2,1],[61,16,2,1]],["ゴールデンフリーザ","ブラックフリーザ"]);
+_extend("android17",
+ [[51,2e11,2e11,1,1,"Z戦士","通常"],[66,3e11,3e11,1,1,"Z戦士","通常"]],null,
+ [[51,"力の大会で最後まで残る"]],null,[[51,8,1,1]],["バリア"]);
+_extend("android18",
+ [[51,1.8e11,1.8e11,1,1,"Z戦士","通常"],[66,2.5e11,2.5e11,1,1,"Z戦士","通常"]],null,
+ [[51,"力の大会に参加"]],null,[[51,6,1,1]],null);
+_extend("krillin",[[51,2e9,2e9,1,1,"Z戦士","通常"],[66,3e9,3e9,1,1,"Z戦士","通常"]],null,[[51,"力の大会に参加"]],null,[[51,7,3,3]],null);
+_extend("roshi",[[51,5e8,5e8,1,1,"亀仙流","最大パワー"],[66,6e8,6e8,1,1,"亀仙流","最大パワー"]],null,[[51,"力の大会に参加"]],null,[[51,6,1,1]],null);
+_extend("tenshinhan",[[51,3e9,3e9,1,1,"Z戦士","通常"],[66,4e9,4e9,1,1,"Z戦士","通常"]],null,[[51,"力の大会に参加"]],null,[[51,6,2,2]],null);
+_extend("goten",[[62,5e10,2.5e12,1,1,"サイヤマンX","超サイヤ人"],[66,6e10,3e12,1,1,"サイヤマンX","超サイヤ人"]],[["サイヤマンX1",62]],[[64,"セルマックス戦に参加"]],null,[[64,4,1,1]],["サイヤマンX"]);
+_extend("trunks",[[62,5.5e10,2.8e12,1,1,"サイヤマンX","超サイヤ人"],[66,6.5e10,3.2e12,1,1,"サイヤマンX","超サイヤ人"]],[["サイヤマンX2",62]],[[64,"セルマックス戦に参加"]],null,[[64,5,1,1]],["サイヤマンX"]);
+_extend("trunks_future",
+ [[47,8e10,4e12,1,1,"未来のZ戦士","超サイヤ人2"],[48,1e11,6e12,1,1,"未来のZ戦士","超サイヤ人怒り"],[66,1.2e11,7e12,1,1,"未来のZ戦士","超サイヤ人怒り"]],
+ [["超サイヤ人怒り",47]],[[48,"合体ザマスを斬る"]],[[47,"マイの恋人"]],[[48,8,0,0]],["希望の剣"]);
+_extend("buu",[[51,2e11,2e11,1,1,"Z戦士","善ブウ"],[56,3e11,3e11,1,1,"Z戦士","善ブウ"],[66,3e11,3e11,1,1,"Z戦士","善ブウ"]],null,[[56,"モロと戦闘"]],null,[[56,10,1,0]],null);
+_extend("vegito",
+ [[48,4e11,2e14,1,1,"Z戦士","超サイヤ人ブルー"],[66,4e11,2e14,1,1,"Z戦士","超サイヤ人ブルー"]],
+ [["超サイヤ人ブルー",48]],[[48,"合体ザマスと対戦"]],null,[[48,2,0,0]],["ファイナルかめはめ波"]);
+_extend("kaioshin",[[48,1.5e12,1.5e12,1,1,"神・界王","キビトと合体"],[66,1.5e12,1.5e12,1,1,"神・界王","通常"]],null,[[48,"ザマス事件に対応"]],null,null,null);
+CHARS.push(
+C("beerus","ビルス","破","神","破壊神","ウイス",43,90,"#AB47BC",["破壊","破壊玉","神の気"],"破壊してやる",43,[[43,"ウイスの弟子"],[45,"シャンパの双子の兄"]],[[43,"超サイヤ人ゴッド悟空と対戦"],[51,"力の大会を見守る"]],[["通常",43]],[[43,1e13,2e16,1,1,"破壊神","通常"],[66,1e13,2e16,1,1,"破壊神","通常"]],[[43,5,0,0]]),
+C("whis","ウイス","天","神","天使","大神官",43,99,"#80DEEA",["時の巻き戻し","天使の力","身勝手の極意"],"ほっほっほ",43,[[43,"悟空とベジータの師匠"]],[[44,"地球の時間を巻き戻す"]],[["通常",43]],[[43,3e13,5e16,1,1,"天使","通常"],[66,3e13,5e16,1,1,"天使","通常"]],[[43,1,0,0]]),
+C("champa","シャンパ","破","神","破壊神","ヴァドス",45,88,"#7E57C2",["破壊","破壊玉"],"ビルスめ…",45,[[45,"ビルスの双子の弟"]],[[45,"第6・第7宇宙対抗試合を開催"]],[["通常",45]],[[45,8e12,1.5e16,1,1,"破壊神","通常"],[66,8e12,1.5e16,1,1,"破壊神","通常"]],[[45,2,0,0]]),
+C("vados","ヴァドス","天","神","天使","大神官",45,98,"#4DD0E1",["天使の力","移動"],"シャンパ様",45,[[45,"シャンパの付き人"]],[[45,"対抗試合を運営"]],[["通常",45]],[[45,2.5e13,4e16,1,1,"天使","通常"],[66,2.5e13,4e16,1,1,"天使","通常"]],[[45,0,0,0]]),
+C("hit","ヒット","殺","第6宇宙","殺し屋","なし",45,95,"#5C6BC0",["時とばし","不可視の気弾"],"仕事は確実にこなす",45,[[45,"第6宇宙の代表"]],[[46,"悟空と対戦"],[50,"ジレンに敗れる"]],[["通常",45]],[[45,2e11,3e13,1,1,"殺し屋","通常"],[51,2.5e11,4e13,1,1,"第6宇宙","通常"],[66,2.5e11,4e13,1,1,"第6宇宙","通常"]],[[45,6,0,0]]),
+C("cabba","キャベ","キ","サイヤ人","第6宇宙","ベジータ",45,70,"#42A5F5",["超サイヤ人","ギャリック砲"],"ベジータさん！",45,[[45,"ベジータの弟子"]],[[45,"ベジータと対戦"],[50,"力の大会に参加"]],[["通常",45],["超サイヤ人",45],["超サイヤ人2",50]],[[45,4e10,2e12,1,1,"第6宇宙","超サイヤ人"],[51,5e10,5e12,1,1,"第6宇宙","超サイヤ人2"],[66,5e10,5e12,1,1,"第6宇宙","超サイヤ人2"]],[[45,2,0,0]]),
+C("goku_black","ゴクウブラック","黒","神","ザマス","ザマス",47,84,"#37474F",["気の刃","超サイヤ人ロゼ"],"人間どもよ",47,[[47,"ザマスの分身"]],[[47,"未来トランクスと戦闘"],[48,"ザマスと合体"]],[["通常",47],["超サイヤ人ロゼ",47]],[[47,1e11,8e12,1,1,"ザマス","超サイヤ人ロゼ"],[48,1e11,8e12,0,1,"ザマス","合体"]],[[47,5,1,0]]),
+C("zamasu","ザマス","ザ","神","界王神候補","ゴワス",47,88,"#66BB6A",["不死身","気の刃"],"神の正義だ",47,[[47,"ゴワスの弟子"]],[[48,"合体ザマスとなる"]],[["通常",47],["合体ザマス",48]],[[47,5e10,5e10,1,1,"界王神候補","通常"],[48,3e11,5e13,0,1,"ザマス","合体ザマス"]],[[47,4,1,0]]),
+C("jiren","ジレン","ジ","第11宇宙","プライドトルーパーズ","ベルモッド",49,82,"#EF5350",["圧倒的な気","瞑想"],"力こそ正義だ",49,[[49,"トッポの仲間"]],[[50,"身勝手の極意悟空と対戦"],[51,"第7宇宙に敗れる"]],[["通常",49],["全力",51]],[[49,5e11,6e14,1,1,"プライドトルーパーズ","通常"],[51,6e11,9e14,1,1,"プライドトルーパーズ","全力"],[66,6e11,9e14,1,1,"プライドトルーパーズ","全力"]],[[49,10,0,0]]),
+C("toppo","トッポ","ト","第11宇宙","プライドトルーパーズ","ベルモッド",49,80,"#FF7043",["破壊の力","ジャスティスフラッシュ"],"ジャスティス！",49,[[49,"ジレンの仲間"]],[[51,"破壊神モードでベジータと対戦"]],[["通常",49],["破壊神モード",51]],[[49,3e11,3e13,1,1,"プライドトルーパーズ","通常"],[51,3e11,2e14,1,1,"プライドトルーパーズ","破壊神モード"],[66,3e11,2e14,1,1,"プライドトルーパーズ","通常"]],[[49,6,0,0]]),
+C("kale","ケール","ケ","サイヤ人","第6宇宙","カリフラ",49,66,"#66BB6A",["伝説の超サイヤ人","気弾"],"お姉様…",49,[[49,"カリフラの相棒"]],[[50,"力の大会で暴走"]],[["通常",49],["超サイヤ人（暴走）",50],["ケフラ",50]],[[49,5e10,8e12,1,1,"第6宇宙","超サイヤ人"],[51,6e10,1e13,1,1,"第6宇宙","超サイヤ人"],[66,6e10,1e13,1,1,"第6宇宙","超サイヤ人"]],[[49,3,0,0]]),
+C("caulifla","カリフラ","カ","サイヤ人","第6宇宙","キャベ",49,72,"#EC407A",["超サイヤ人2","クラッシュキャノン"],"あたしが一番だ！",49,[[49,"ケールの相棒"]],[[50,"悟空と対戦"]],[["通常",49],["超サイヤ人",49],["超サイヤ人2",50],["ケフラ",50]],[[49,6e10,6e12,1,1,"第6宇宙","超サイヤ人2"],[51,7e10,7e12,1,1,"第6宇宙","超サイヤ人2"],[66,7e10,7e12,1,1,"第6宇宙","超サイヤ人2"]],[[49,4,0,0]]),
+C("broly","ブロリー","ブ","サイヤ人","フリーザ軍","パラガス",51,64,"#8BC34A",["伝説の超サイヤ人","ギガンティックオメガストーム"],"カカロット…",51,[[51,"パラガスの息子"],[61,"悟空たちの修行相手"]],[[51,"悟空・ベジータと激闘"],[66,"ビルス星で修行"]],[["通常",51],["怒り",51],["超サイヤ人",51],["超サイヤ人フルパワー",51]],[[51,2e11,4e15,1,1,"フリーザ軍","超サイヤ人フルパワー"],[61,3e11,5e15,1,1,"Z戦士","超サイヤ人"],[66,3.5e11,6.5e15,1,1,"Z戦士","超サイヤ人"]],[[51,4,0,0]]),
+C("moro","モロ","モ","魔人・神","モロ軍","なし",52,92,"#795548",["エネルギー吸収","魔法","コピー能力"],"星のエネルギーを喰らう",52,[[52,"銀河刑務所の囚人"]],[[56,"地球と融合し消滅"]],[["老モロ",52],["若返り",53],["セブンスリー吸収",55],["地球融合",56]],[[52,1e11,1e13,1,1,"モロ軍","老モロ"],[54,3e11,5e14,1,1,"モロ軍","若返り"],[55,5e11,4e15,1,1,"モロ軍","セブンスリー吸収"],[56,5e11,4e15,0,1,"モロ軍","地球融合"]],[[52,8,1,0]]),
+C("merus","メルス","メ","神","銀河パトロール","大神官",52,96,"#90CAF9",["天使の力","銀河パトロール装備"],"銀河の平和を守ります",52,[[52,"ジャコの同僚"]],[[54,"天使の力を使い消滅"]],[["通常",52]],[[52,2e11,2e13,1,1,"銀河パトロール","通常"],[54,2e11,1e15,0,1,"銀河パトロール","天使の力解放"]],[[52,4,1,0]]),
+C("granolah","グラノラ","グ","シリアル人","ヒータ一味","なし",56,90,"#26A69A",["狙撃","右目","瞬間移動"],"フリーザを倒す",56,[[56,"シリアル人の生存者"]],[[58,"悟空・ベジータと死闘"],[61,"ガス戦で共闘"]],[["通常",56],["宇宙一の戦士",57]],[[56,1e10,1e10,1,1,"シリアル人","通常"],[57,4e11,3e15,1,1,"ヒータ一味","宇宙一の戦士"],[61,4e11,3e15,1,1,"シリアル人","宇宙一の戦士"],[66,4e11,3e15,1,1,"シリアル人","宇宙一の戦士"]],[[56,5,0,0]]),
+C("gas","ガス","ガ","ヒータ一味","ヒータ一味","エレク",56,78,"#FFB300",["武器生成","瞬間移動"],"兄貴の命令だ",56,[[56,"エレクの弟"]],[[61,"ブラックフリーザに倒される"]],[["通常",56],["宇宙一の戦士",59],["暴走",60]],[[56,8e10,8e10,1,1,"ヒータ一味","通常"],[59,5e11,4e15,1,1,"ヒータ一味","宇宙一の戦士"],[61,5e11,4e15,0,1,"ヒータ一味","老化"]],[[56,6,1,0]]),
+C("elec","エレク","エ","ヒータ一味","ヒータ一味","なし",56,94,"#5C6BC0",["策謀","情報操作"],"すべて計画通りだ",56,[[56,"ヒータ一味のリーダー"]],[[61,"ブラックフリーザに倒される"]],[["通常",56]],[[56,1e9,1e9,1,1,"ヒータ一味","通常"],[61,1e9,1e9,0,1,"ヒータ一味","通常"]],[[56,2,1,0]]),
+C("gamma1","ガンマ1号","1","人造人間","レッドリボン軍","Dr.ヘド",62,76,"#EF5350",["ガンマブラスター"],"正義のヒーローだ",62,[[62,"ガンマ2号の相棒"]],[[64,"セルマックス戦で共闘"]],[["通常",62]],[[62,2e11,2e11,1,1,"レッドリボン軍","通常"],[66,2e11,2e11,1,1,"カプセルコーポレーション","通常"]],[[62,3,0,0]]),
+C("gamma2","ガンマ2号","2","人造人間","レッドリボン軍","Dr.ヘド",62,76,"#42A5F5",["ガンマブラスター","自爆"],"ヒーロー見参！",62,[[62,"ガンマ1号の相棒"]],[[64,"セルマックスに自爆"]],[["通常",62]],[[62,2e11,2e11,1,1,"レッドリボン軍","通常"],[64,2e11,8e14,0,1,"レッドリボン軍","自爆"]],[[62,3,1,0]]),
+C("cellmax","セルマックス","セ","人造人間","レッドリボン軍","Dr.ヘド",64,55,"#66BB6A",["巨大化","再生","気弾"],"グオオオ！",64,[[64,"セルの遺伝子から作られた"]],[[64,"ビースト悟飯に倒される"]],[["通常",64]],[[64,8e11,7e15,0,1,"レッドリボン軍","通常"]],[[64,2,1,0]]),
+C("pan","パン","パ","サイヤ人","Z戦士","ピッコロ",62,62,"#F48FB1",["舞空術","格闘"],"ピッコロさん！",62,[[62,"悟飯とビーデルの娘"]],[[64,"レッドリボン軍基地で活躍"]],[["通常",62]],[[62,1e6,1e6,1,1,"Z戦士","通常"],[66,2e6,2e6,1,1,"Z戦士","通常"]],[[62,1,0,0]])
+);
+SPOTS.push(
+{id:"beerus_planet",stage:"ビルス星",name:"ビルス星",x:50,y:42,vol:43,scene:"ウイスのもとで神の修行",chars:"ビルス・ウイス・悟空・ベジータ"},
+{id:"u6_ring",stage:"第6宇宙",name:"宇宙対抗試合会場",x:52,y:48,vol:45,scene:"第6・第7宇宙対抗試合",chars:"ヒット・キャベ・悟空"},
+{id:"top_arena",stage:"無の界",name:"力の大会会場",x:50,y:50,vol:49,scene:"宇宙サバイバル編の決戦地",chars:"ジレン・悟空・17号"},
+{id:"galactic_prison",stage:"銀河",name:"銀河刑務所",x:34,y:38,vol:52,scene:"モロ脱獄の舞台",chars:"モロ・メルス・ジャコ"},
+{id:"new_namek",stage:"銀河",name:"新ナメック星",x:66,y:58,vol:52,scene:"モロがエネルギーを奪った星",chars:"悟空・ベジータ・モロ"},
+{id:"cereal",stage:"シリアル星",name:"シリアル星",x:50,y:50,vol:56,scene:"グラノラ・ガスとの死闘",chars:"グラノラ・ガス・悟空・ベジータ"},
+{id:"rr_base",stage:"地球",name:"レッドリボン軍基地",x:82,y:28,vol:62,scene:"スーパーヒーロー編の決戦地",chars:"悟飯・ピッコロ・ガンマ1号・2号"});
+WISHES.push(
+[44,"神龍","ソルベ","フリーザを生き返らせる"],
+[46,"超ドラゴンボール","ビルス","第6宇宙の地球を復活させる"],
+[51,"超ドラゴンボール","人造人間17号","消えた宇宙を復活させる"],
+[57,"シリアル星のドラゴンボール","グラノラ","宇宙一の戦士になる"],
+[59,"シリアル星のドラゴンボール","エレク","ガスを宇宙一の戦士にする"],
+[62,"神龍","ピッコロ","潜在能力を解放してもらう（おまけ付き）"]);
+
 /* ===== State & helpers ===== */
 const KEY="dragonBallLog.v1";
-let state={vol:42,tab:"home",logScale:true,statsLog:true,showEst:true,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,kaioken:1,partner:""},diag:null};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state={...state,...s,filters:{...state.filters,...(s.filters||{})},sim:{...state.sim,...(s.sim||{})}};}catch(e){}
-state.vol=Math.min(42,Math.max(1,+state.vol||42));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({vol:state.vol,tab:state.tab,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim}));}catch(e){}};
+const MAX_VOL=66;
+const volName=v=>v<=42?`原作${v}巻`:`超${v-42}巻`;
+const volShort=v=>v<=42?`${v}巻`:`超${v-42}巻`;
+let state={vol:42,tab:"home",logScale:true,statsLog:true,showEst:true,homeAll:false,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false},diag:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state={...state,...s,filters:{...state.filters,...(s.filters||{})},sim:{...state.sim,...(s.sim||{})},rank:{...state.rank,...(s.rank||{})}};}catch(e){}
+state.vol=Math.min(MAX_VOL,Math.max(1,+state.vol||42));
+if(!["home","stats","dex","map","diag"].includes(state.tab))state.tab="home";
+if(!Array.isArray(state.history))state.history=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({vol:state.vol,tab:state.tab,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,homeAll:state.homeAll}));}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>{if(n==null||isNaN(n))return"—";if(n>=1e8)return (n/1e8).toLocaleString("ja-JP",{maximumFractionDigits:2})+"億";if(n>=1e4)return (n/1e4).toLocaleString("ja-JP",{maximumFractionDigits:1})+"万";return Math.round(n).toLocaleString("ja-JP");};
+const fmt=n=>{if(n==null||isNaN(n))return"—";if(n>=1e16)return (n/1e16).toLocaleString("ja-JP",{maximumFractionDigits:2})+"京";if(n>=1e12)return (n/1e12).toLocaleString("ja-JP",{maximumFractionDigits:2})+"兆";if(n>=1e8)return (n/1e8).toLocaleString("ja-JP",{maximumFractionDigits:2})+"億";if(n>=1e4)return (n/1e4).toLocaleString("ja-JP",{maximumFractionDigits:1})+"万";return Math.round(n).toLocaleString("ja-JP");};
 const byId=id=>CHARS.find(c=>c.id===id);
 const latest=(arr,vol)=>{let r=null;for(const x of arr)if(x[0]<=vol)r=x;return r;};
 const powerAt=(c,vol=state.vol)=>{const p=latest(c.power,vol);return p?{vol:p[0],base:p[1],max:p[2],alive:!!p[3],est:!!p[4],aff:p[5],form:p[6]}:null;};
@@ -239,66 +369,91 @@ const maxPower=Math.max(10,...list.filter(x=>powerVisible(x.p)).map(x=>x.p.max))
 const bins=new Array(12).fill(0);list.filter(x=>powerVisible(x.p)).forEach(x=>{const i=Math.min(11,Math.floor(scaleVal(x.p.max,maxPower,state.logScale)*12));bins[i]++;});
 const binMax=Math.max(1,...bins);
 const hist=bins.map((n,i)=>`<rect x="${i*25+2}" y="${58-(n/binMax)*50}" width="20" height="${(n/binMax)*50}" rx="3" fill="${i>8?"#FF9800":"#00E676"}" opacity="${.35+.65*(i/11)}"/>`).join("");
-return `<section class="card"><div class="row"><div class="grow"><div class="small">${arcOf(v)}</div><h2 style="margin:2px 0">${esc(vol[1])}</h2><p class="muted" style="margin:4px 0">${esc(vol[2])}</p></div><div class="volbig num">${v}<small>巻</small></div></div>
+return `<section class="card"><div class="row"><div class="grow"><div class="small">${arcOf(v)}</div><h2 style="margin:2px 0">${esc(vol[1])}</h2><p class="muted" style="margin:4px 0">${esc(vol[2])}</p></div><div class="volbig num">${v<=42?v:"超"+(v-42)}<small>巻</small></div></div>
 <dl class="kv"><dt>主要エリア</dt><dd>${esc(vol[3])}</dd><dt>決戦地</dt><dd>${esc(vol[4])}</dd><dt>死亡者</dt><dd>${esc(vol[5])}</dd><dt>次へのフラグ</dt><dd>${esc(vol[6])}</dd></dl></section>
 <section class="card"><div class="row"><h2 class="grow">スカウター戦闘力分布</h2><label class="toggle">Logスケール<input type="checkbox" ${state.logScale?"checked":""} onchange="state.logScale=this.checked;save();refreshHome()"></label></div>
 <svg viewBox="0 0 300 64" width="100%" height="64" aria-hidden="true"><path d="M0 58h300" stroke="#243042"/>${hist}</svg>
 <p class="small">登場済み ${list.length}名を戦闘力（最大値）順に表示。考察値は設定でON/OFFできます。</p>
-${list.map(x=>charRow(x.c,maxPower)).join("")}</section>
+${(state.homeAll?list:list.slice(0,15)).map(x=>charRow(x.c,maxPower)).join("")}${list.length>15?`<button class="btn ghost showmore" onclick="state.homeAll=!state.homeAll;save();refreshHome()">${state.homeAll?"上位15名だけ表示":`全${list.length}名を表示`}</button>`:""}</section>
 <section class="card"><div class="radarwrap" onclick="goTab('map')" role="button" tabindex="0">${radarSVG()}<div class="grow"><h2>ミニ・ドラゴンレーダー</h2><p class="muted" style="margin:0">主要エリア：${esc(vol[3])}<br>決戦地：${esc(vol[4])}<br>死亡者：${esc(vol[5])}<br>次編へのフラグ：${esc(vol[6])}</p><p class="small">タップでレーダー地図へ ›</p></div></div></section>`;}
-function renderHome(){return `<section class="card"><div class="row"><h2 class="grow">読了スライダー</h2><span class="badge off">全42巻</span></div>
-<div class="arcchips">${ARCS.map(a=>`<button class="chip ${arcOf(state.vol)===a[0]?"on":""}" data-arc="${a[0]}" onclick="setVol(${a[1]})">${a[0]} ${a[1]}–${a[2]}巻</button>`).join("")}</div>
-<input id="volSlider" type="range" min="1" max="42" step="1" value="${state.vol}" aria-label="読了巻数" oninput="setVol(this.value,true)">
-<div class="row small"><span>1巻</span><span class="grow" style="text-align:center" id="volLabel">第${state.vol}巻 / ${arcOf(state.vol)}</span><span>42巻</span></div>
-<p class="small">スライダーを動かすと、戦闘力・所属・変身・生死・ネタバレ境界が連動します。</p></section><div id="homeDynamic">${homeDynamic()}</div>`;}
-function refreshHome(){const el=document.getElementById("homeDynamic");if(el)el.innerHTML=homeDynamic();const l=document.getElementById("volLabel");if(l)l.textContent=`第${state.vol}巻 / ${arcOf(state.vol)}`;
+function renderHome(){return `<section class="card"><div class="row"><h2 class="grow">読了スライダー</h2><span class="badge off">原作42巻＋超24巻</span></div>
+<div class="arcchips">${ARCS.filter(a=>a[1]<=42||a[1]<=state.vol).map(a=>`<button class="chip ${arcOf(state.vol)===a[0]?"on":""}" data-arc="${a[0]}" onclick="setVol(${a[1]})">${a[0]} ${volShort(a[1])}${a[1]!==a[2]?"–"+volShort(a[2]):""}</button>`).join("")}${state.vol===42?`<button class="chip green" onclick="setVol(43)">超編へ ›</button>`:""}</div>
+<input id="volSlider" type="range" min="1" max="66" step="1" value="${state.vol}" aria-label="読了巻数" oninput="setVol(this.value,true)">
+<div class="row small"><span>原作1巻</span><span class="grow" style="text-align:center" id="volLabel">${volName(state.vol)} / ${arcOf(state.vol)}</span><span>超24巻</span></div>
+<p class="small">原作42巻の次が超1巻です。超の情報は原作42巻を過ぎてから解放されます。超の戦闘力は相対比較用の考察値です。</p></section><div id="homeDynamic">${homeDynamic()}</div>`;}
+function refreshHome(){const el=document.getElementById("homeDynamic");if(el)el.innerHTML=homeDynamic();const l=document.getElementById("volLabel");if(l)l.textContent=`${volName(state.vol)} / ${arcOf(state.vol)}`;
 document.querySelectorAll("[data-arc]").forEach(b=>b.classList.toggle("on",b.dataset.arc===arcOf(state.vol)));}
-function setVol(v,fromSlider){state.vol=Math.min(42,Math.max(1,+v));save();if(state.tab==="home"){const s=document.getElementById("volSlider");if(s&&!fromSlider)s.value=state.vol;refreshHome();}else render();}
+function setVol(v,fromSlider){state.vol=Math.min(MAX_VOL,Math.max(1,+v));save();if(state.tab==="home"){const s=document.getElementById("volSlider");if(s&&!fromSlider)s.value=state.vol;refreshHome();}else render();}
 /* ===== Stats ===== */
 function lineChart(){const ids=["goku","vegeta","gohan","piccolo","krillin"].filter(id=>byId(id).debut<=state.vol);
 const W=340,H=190,P=34;let max=10;const series=ids.map(id=>{const c=byId(id),pts=[];for(let v=c.debut;v<=state.vol;v++){const p=powerAt(c,v);if(powerVisible(p)){pts.push([v,p.max]);max=Math.max(max,p.max);}}return{c,pts};});
-const X=v=>P+(v-1)/41*(W-P-8),Y=val=>{const t=state.statsLog?Math.log10(Math.max(1,val))/Math.log10(max):val/max;return H-24-t*(H-48);};
+const X=v=>P+(v-1)/Math.max(1,state.vol-1)*(W-P-8),Y=val=>{const t=state.statsLog?Math.log10(Math.max(1,val))/Math.log10(max):val/max;return H-24-t*(H-48);};
 const colors={goku:"#FF9800",vegeta:"#5C6BC0",gohan:"#FFB300",piccolo:"#00E676",krillin:"#EC407A"};
 let grid="";for(let i=0;i<=4;i++){const y=24+i*(H-48)/4;grid+=`<line x1="${P}" y1="${y}" x2="${W-8}" y2="${y}" stroke="#243042"/><text x="2" y="${y+3}" fill="#93A4B8" font-size="9">${state.statsLog?fmt(Math.pow(10,Math.log10(max)*(1-i/4))):fmt(max*(1-i/4))}</text>`;}
 const lines=series.map(s=>`<polyline fill="none" stroke="${colors[s.c.id]}" stroke-width="2.5" points="${s.pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>${s.pts.length?`<circle cx="${X(s.pts[s.pts.length-1][0])}" cy="${Y(s.pts[s.pts.length-1][1])}" r="3.5" fill="${colors[s.c.id]}"/>`:""}`).join("");
-return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="戦闘力インフレ曲線">${grid}${lines}<text x="${P}" y="${H-6}" fill="#93A4B8" font-size="9">1巻</text><text x="${W-38}" y="${H-6}" fill="#93A4B8" font-size="9">${state.vol}巻</text></svg>
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="戦闘力インフレ曲線">${grid}${lines}<text x="${P}" y="${H-6}" fill="#93A4B8" font-size="9">原作1巻</text><text x="${W-52}" y="${H-6}" fill="#93A4B8" font-size="9">${volName(state.vol)}</text></svg>
 <div class="legend">${series.map(s=>`<span><i class="dot" style="background:${colors[s.c.id]}"></i>${esc(s.c.name)}</span>`).join("")}</div>`;}
 function scatter(){const list=debuted().map(c=>({c,p:powerAt(c)})).filter(x=>powerVisible(x.p));const max=Math.max(10,...list.map(x=>x.p.max));const W=340,H=210,P=34;
-const pts=list.map(x=>{const cx=P+Math.log10(Math.max(1,x.p.max))/Math.log10(max)*(W-P-14),cy=H-28-(x.c.tech/100)*(H-52);
-return `<g onclick="openChar('${x.c.id}')" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="5" fill="${x.c.color}" opacity=".9"/><text x="${cx+7}" y="${cy+3}" fill="#cbd5e1" font-size="9">${esc(x.c.name.replace(/（.*）/,""))}</text></g>`;}).join("");
+const labelIds=new Set([...list].sort((a,b)=>b.p.max-a.p.max).slice(0,10).map(x=>x.c.id));const pts=list.map(x=>{const cx=P+Math.log10(Math.max(1,x.p.max))/Math.log10(Math.max(10,max))*(W-P-14),cy=H-28-(x.c.tech/100)*(H-52);
+return `<g onclick="openChar('${x.c.id}')" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="5" fill="${x.c.color}" opacity=".9"/>${labelIds.has(x.c.id)?`<text x="${Math.min(cx+7,W-58)}" y="${cy+3}" fill="#cbd5e1" font-size="9">${esc(x.c.name.replace(/（.*）/,""))}</text>`:""}<title>${esc(x.c.name)}</title></g>`;}).join("");
 return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="戦闘力と特殊能力の散布図"><line x1="${P}" y1="${H-28}" x2="${W-8}" y2="${H-28}" stroke="#243042"/><line x1="${P}" y1="12" x2="${P}" y2="${H-28}" stroke="#243042"/><text x="${W-92}" y="${H-8}" fill="#93A4B8" font-size="9">戦闘力（Log）→</text><text x="2" y="14" fill="#93A4B8" font-size="9">技術↑</text>${pts}</svg>
 <p class="small">太陽拳・気円斬・魔封波・瞬間移動・再生などのテクニカル評価（100点満点の考察値）との2軸表示。点をタップで詳細へ。</p>`;}
 function ranking(key,label){const list=debuted().map(c=>({c,v:statsAt(c)[key]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
 return `<h3>${label}</h3>${list.length?list.map((x,i)=>`<div class="rankrow"><span class="rank num">${i+1}</span>${avatar(x.c,28)}<span class="grow">${esc(x.c.name)}</span><b class="num">${x.v}回</b></div>`).join(""):'<p class="small">該当なし</p>'}`;}
+
+function powerRanking(){
+  const arc=ARCS.find(a=>a[0]===arcOf(state.vol));
+  let list=debuted().map(c=>({c,p:powerAt(c)})).filter(x=>x.p&&powerVisible(x.p));
+  if(state.rank.mode==="arc")list=list.filter(x=>x.p.vol>=arc[1]);
+  if(state.rank.alive)list=list.filter(x=>x.p.alive);
+  const val=x=>state.rank.axis==="base"?x.p.base:state.rank.axis==="tech"?x.c.tech:x.p.max;
+  list.sort((a,b)=>val(b)-val(a)||b.p.max-a.p.max||a.c.name.localeCompare(b.c.name,"ja"));
+  const max=Math.max(10,...list.map(val));
+  let lastVal=null,lastRank=0;
+  const rows=list.slice(0,30).map((x,i)=>{
+    const v=val(x); const rank=v===lastVal?lastRank:i+1; lastVal=v; lastRank=rank;
+    const medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank;
+    const w=Math.max(2,scaleVal(v,max,true)*100);
+    return `<div class="charrow" onclick="openChar('${x.c.id}')" role="button" tabindex="0"><span class="rank num ${rank<=3?"medal":""}">${medal}</span>${avatar(x.c,36)}<div class="grow"><div class="row"><b class="grow">${esc(x.c.name)}</b><span class="powernum num">${state.rank.axis==="tech"?v+" / 100":fmt(v)}</span></div><div class="small">${esc(x.p.form)}・${esc(x.p.aff)}${state.rank.axis!=="max"?"・最大 "+fmt(x.p.max):""}</div><div class="barwrap"><div class="bar" style="width:${w}%"></div></div><div>${badges(x.c,x.p)}</div></div></div>`;
+  }).join("");
+  return `<section class="card"><div class="row"><h2 class="grow">強さランキング</h2><span class="badge off">${volName(state.vol)}時点</span></div>
+  <div class="arcchips"><button class="chip ${state.rank.mode==="all"?"on":""}" onclick="state.rank.mode='all';save();render()">全キャラ</button><button class="chip ${state.rank.mode==="arc"?"on":""}" onclick="state.rank.mode='arc';save();render()">編ごと（${arcOf(state.vol)}）</button><button class="chip green ${state.rank.alive?"on":""}" onclick="state.rank.alive=!state.rank.alive;save();render()">生存者のみ</button></div>
+  <div class="rankctl"><div><label>並び替え項目</label><select onchange="state.rank.axis=this.value;save();render()"><option value="max" ${state.rank.axis==="max"?"selected":""}>最大戦闘力</option><option value="base" ${state.rank.axis==="base"?"selected":""}>通常戦闘力</option><option value="tech" ${state.rank.axis==="tech"?"selected":""}>特殊能力・技術</option></select></div><div><label>表示範囲</label><select onchange="state.rank.mode=this.value;save();render()"><option value="all" ${state.rank.mode==="all"?"selected":""}>登場済み全キャラ</option><option value="arc" ${state.rank.mode==="arc"?"selected":""}>この編で更新されたキャラ</option></select></div></div>
+  <p class="small">上位${Math.min(30,list.length)}名／対象${list.length}名。超の数値は公式値がないため相対比較用の考察値です。考察値OFF時は考察値キャラを除外します。</p>
+  ${rows||'<p class="muted">該当するキャラがいません。</p>'}</section>`;
+}
 function renderStats(){const simChar=byId(state.sim.char)&&byId(state.sim.char).debut<=state.vol?byId(state.sim.char):byId("goku");const sp=powerAt(simChar);const base=sp?sp.base:0;
-const partner=state.sim.partner?byId(state.sim.partner):null;const pp=partner?powerAt(partner):null;
-const multUnlock={50:24,100:33,400:37,2:37};if(multUnlock[state.sim.mult]&&state.vol<multUnlock[state.sim.mult])state.sim.mult=1;
+let partner=state.sim.partner?byId(state.sim.partner):null;if(partner&&partner.debut>state.vol){partner=null;state.sim.partner="";}const pp=partner?powerAt(partner):null;
 if(state.vol<18)state.sim.kaioken=1;
+const mults=[["normal",1,"通常 ×1",1],["oozaru",10,"大猿 ×10",1],["ssj",50,"超サイヤ人 ×50",24],["ssj2",100,"超サイヤ人2 ×100",33],["ssj3",400,"超サイヤ人3 ×400",37],["ssjg",1000,"超サイヤ人ゴッド ×1000（目安）",43],["ssjb",5000,"超サイヤ人ブルー ×5000（目安）",44],["fusion",2,"フュージョン ×2（目安）",37],["potara",10,"ポタラ ×10（目安）",39]].filter(m=>m[3]<=state.vol);
+let multOpt=mults.find(m=>m[0]===state.sim.multId)||mults.find(m=>m[1]===state.sim.mult)||mults[0];
+state.sim.multId=multOpt[0];state.sim.mult=multOpt[1];
 const result=(base+(pp?pp.base:0))*state.sim.mult*state.sim.kaioken;
-const mults=[[1,"通常 ×1",1],[10,"大猿 ×10",1],[50,"超サイヤ人 ×50",24],[100,"超サイヤ人2 ×100",33],[400,"超サイヤ人3 ×400",37],[2,"フュージョン ×2（目安）",37],[10,"ポタラ ×10（目安）",39]].filter(m=>m[2]<=state.vol);
-if(!mults.some(m=>m[0]===state.sim.mult))state.sim.mult=1;
-return `<section class="card"><div class="row"><h2 class="grow">戦闘力インフレ曲線</h2><label class="toggle">Log<input type="checkbox" ${state.statsLog?"checked":""} onchange="state.statsLog=this.checked;save();render()"></label></div>${lineChart()}</section>
+return `${powerRanking()}<section class="card"><div class="row"><h2 class="grow">戦闘力インフレ曲線</h2><label class="toggle">Log<input type="checkbox" ${state.statsLog?"checked":""} onchange="state.statsLog=this.checked;save();render()"></label></div>${lineChart()}</section>
 <section class="card"><h2>戦闘力 × 特殊能力・技術</h2>${scatter()}</section>
 <section class="card"><h2>変身・倍率シミュレーター</h2>
-<label class="small">ベースキャラ（第${state.vol}巻時点）</label><select onchange="state.sim.char=this.value;save();render()">${debuted().map(c=>`<option value="${c.id}" ${c.id===simChar.id?"selected":""}>${esc(c.name)}（${fmt(powerAt(c).base)}）</option>`).join("")}</select>
-<label class="small">変身・合体倍率</label><select onchange="state.sim.mult=+this.value;save();render()">${mults.map(m=>`<option value="${m[0]}" ${state.sim.mult===m[0]?"selected":""}>${m[1]}</option>`).join("")}</select>
+<label class="small">ベースキャラ（${volName(state.vol)}時点）</label><select onchange="state.sim.char=this.value;save();render()">${debuted().map(c=>`<option value="${c.id}" ${c.id===simChar.id?"selected":""}>${esc(c.name)}（${fmt(powerAt(c).base)}）</option>`).join("")}</select>
+<label class="small">変身・合体倍率</label><select onchange="state.sim.multId=this.value;save();render()">${mults.map(m=>`<option value="${m[0]}" ${state.sim.multId===m[0]?"selected":""}>${m[2]}</option>`).join("")}</select>
 ${state.vol>=18?`<label class="small">界王拳 ×<span id="kkLabel">${state.sim.kaioken}</span>（×1〜20）</label><input type="range" min="1" max="20" step="1" value="${state.sim.kaioken}" oninput="state.sim.kaioken=+this.value;document.getElementById('kkLabel').textContent=this.value" onchange="save();render()">`:""}
 <label class="small">合体パートナー（任意）</label><select onchange="state.sim.partner=this.value;save();render()"><option value="">なし</option>${debuted().filter(c=>c.id!==simChar.id).map(c=>`<option value="${c.id}" ${state.sim.partner===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
 <div class="statbox" style="margin-top:12px"><span>試算戦闘力</span><b class="num" style="color:var(--orange2)">${fmt(result)}</b><span>${esc(simChar.name)}${partner?" + "+esc(partner.name):""} ×${state.sim.mult}${state.vol>=18?" ×界王拳"+state.sim.kaioken:""}</span></div></section>
-<section class="card"><h2>作品統計ランキング（第${state.vol}巻まで）</h2>${ranking("wins","勝利数")}${ranking("deaths","死亡回数")}${ranking("revivals","ドラゴンボールでの復活回数")}<p class="small">勝利・死亡・復活の回数は作中描写をもとにした集計の目安です。</p></section>`;}
+<section class="card"><h2>作品統計ランキング（${volName(state.vol)}まで）</h2>${ranking("wins","勝利数")}${ranking("deaths","死亡回数")}${ranking("revivals","ドラゴンボールでの復活回数")}<p class="small">勝利・死亡・復活の回数は作中描写をもとにした集計の目安です。</p></section>`;}
 /* ===== Encyclopedia ===== */
 function uniq(key){return [...new Set(debuted().map(c=>key==="aff"?powerAt(c).aff:c[key]))].sort();}
-function renderDex(){const f=state.filters;const list=debuted().filter(c=>{const p=powerAt(c);return(!f.race||c.race===f.race)&&(!f.aff||p.aff===f.aff)&&(!f.master||c.master===f.master)&&(!f.q||c.name.includes(f.q));});
+function dexList(){const f=state.filters;return debuted().filter(c=>{const p=powerAt(c);return(!f.race||c.race===f.race)&&(!f.aff||p.aff===f.aff)&&(!f.master||c.master===f.master)&&(!f.q||c.name.includes(f.q));});}
+function refreshDex(){const list=dexList();const maxPower=Math.max(10,...list.map(c=>powerAt(c)).filter(powerVisible).map(p=>p.max));const el=document.getElementById("dexList");if(el)el.innerHTML=list.length?list.map(c=>charRow(c,maxPower)).join(""):'<p class="muted">該当するキャラがいません。</p>';const h=document.getElementById("dexCount");if(h)h.textContent=list.length;}
+function renderDex(){const f=state.filters;
+if(f.race&&!uniq("race").includes(f.race))f.race="";if(f.aff&&!uniq("aff").includes(f.aff))f.aff="";if(f.master&&!uniq("master").includes(f.master))f.master="";const list=dexList();
 const sel=(key,label,opts)=>`<label class="small">${label}</label><select onchange="state.filters.${key}=this.value;save();render()"><option value="">すべて</option>${opts.map(o=>`<option ${f[key]===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
 const maxPower=Math.max(10,...list.map(c=>powerAt(c)).filter(powerVisible).map(p=>p.max));
-return `<section class="card"><h2>キャラ図鑑（第${state.vol}巻まで・${list.length}名）</h2>
-<input type="text" placeholder="名前で検索" value="${esc(f.q)}" oninput="state.filters.q=this.value;save()" onchange="render()">
+return `<section class="card"><h2>キャラ図鑑（${volName(state.vol)}まで・<span id="dexCount">${list.length}</span>名）</h2>
+<input type="text" placeholder="名前で検索" value="${esc(f.q)}" oninput="state.filters.q=this.value;save();refreshDex()">
 <div class="grid3" style="margin-top:8px"><div>${sel("race","種族",uniq("race"))}</div><div>${sel("aff","所属",uniq("aff"))}</div><div>${sel("master","師匠ライン",uniq("master"))}</div></div>
 <button class="btn ghost" style="margin-top:10px" onclick="state.filters={race:'',aff:'',master:'',q:''};save();render()">フィルタをリセット</button></section>
-<section class="card">${list.length?list.map(c=>charRow(c,maxPower)).join(""):'<p class="muted">該当するキャラがいません。</p>'}</section>`;}
+<section class="card" id="dexList">${list.length?list.map(c=>charRow(c,maxPower)).join(""):'<p class="muted">該当するキャラがいません。</p>'}</section>`;}
 /* ===== Map ===== */
-function renderMap(){const stageUnlock={"地球":1,"界王星・あの世":17,"ナメック星":21,"界王神界":38};
-const stages=["地球","ナメック星","界王星・あの世","界王神界"].filter(s=>stageUnlock[s]<=state.vol);
+function renderMap(){const stageUnlock={"地球":1,"界王星・あの世":17,"ナメック星":21,"界王神界":38,"ビルス星":43,"第6宇宙":45,"無の界":49,"銀河":52,"シリアル星":56};
+const stages=["地球","ナメック星","界王星・あの世","界王神界","ビルス星","第6宇宙","無の界","銀河","シリアル星"].filter(s=>stageUnlock[s]<=state.vol);
 if(!stages.includes(state.stage))state.stage="地球";
 const spots=SPOTS.filter(s=>s.stage===state.stage&&s.vol<=state.vol);
 const route=spots.map(s=>`${s.x*3.4},${s.y*2.6}`).join(" ");
@@ -306,9 +461,9 @@ const dots=spots.map(s=>`<g class="spot" onclick="openSpot('${s.id}')"><circle c
 let grid="";for(let i=0;i<=10;i++){grid+=`<line x1="${i*34}" y1="0" x2="${i*34}" y2="260" stroke="#00E676" opacity=".16"/><line x1="0" y1="${i*26}" x2="340" y2="${i*26}" stroke="#00E676" opacity=".16"/>`;}
 return `<section class="card"><h2>レーダー地図</h2><div class="arcchips">${stages.map(s=>`<button class="chip green ${state.stage===s?"on":""}" onclick="state.stage='${s}';save();render()">${s}</button>`).join("")}</div>
 <svg viewBox="0 0 340 260" width="100%" style="background:#04150b;border:1px solid #14532d;border-radius:14px" role="img" aria-label="ドラゴンレーダー地図">${grid}<circle cx="170" cy="130" r="118" fill="none" stroke="#00E676" opacity=".45"/><circle cx="170" cy="130" r="72" fill="none" stroke="#00E676" opacity=".35"/><circle cx="170" cy="130" r="30" fill="none" stroke="#00E676" opacity=".35"/>${spots.length>1?`<polyline points="${route}" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>`:""}${dots}</svg>
-<p class="small">第${state.vol}巻までに到達済みのスポット ${spots.length}件を表示。光点をタップすると名シーンが見られます。</p>
-${spots.map(s=>`<div class="rankrow" onclick="openSpot('${s.id}')" style="cursor:pointer"><span class="rank">●</span><span class="grow">${esc(s.name)}</span><span class="small">第${s.vol}巻〜</span></div>`).join("")||'<p class="muted">この舞台はまだ到達していません。</p>'}</section>`;}
-function openSpot(id){const s=SPOTS.find(x=>x.id===id);if(!s||s.vol>state.vol)return;openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><h2>● ${esc(s.name)}</h2><p class="muted">${esc(s.stage)} / 登場：第${s.vol}巻</p><dl class="kv"><dt>名シーン</dt><dd>${esc(s.scene)}</dd><dt>主要キャラ</dt><dd>${esc(s.chars)}</dd></dl>`);}
+<p class="small">${volName(state.vol)}までに到達済みのスポット ${spots.length}件を表示。光点をタップすると名シーンが見られます。</p>
+${spots.map(s=>`<div class="rankrow" onclick="openSpot('${s.id}')" style="cursor:pointer"><span class="rank">●</span><span class="grow">${esc(s.name)}</span><span class="small">${volName(s.vol)}〜</span></div>`).join("")||'<p class="muted">この舞台はまだ到達していません。</p>'}</section>`;}
+function openSpot(id){const s=SPOTS.find(x=>x.id===id);if(!s||s.vol>state.vol)return;openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><h2>● ${esc(s.name)}</h2><p class="muted">${esc(s.stage)} / 登場：${volName(s.vol)}</p><dl class="kv"><dt>名シーン</dt><dd>${esc(s.scene)}</dd><dt>主要キャラ</dt><dd>${esc(s.chars)}</dd></dl>`);}
 /* ===== Diagnosis & wishes ===== */
 function diagCandidate(id){const fall={gohan:"goku",vegeta:"yamcha",piccolo:"roshi",krillin:"goku",tenshinhan:"roshi",kingkai:"roshi"};let cur=id;while(byId(cur)&&byId(cur).debut>state.vol&&fall[cur])cur=fall[cur];return byId(cur)&&byId(cur).debut<=state.vol?cur:"goku";}
 function renderDiag(){let body="";
@@ -322,44 +477,44 @@ body=`<div style="text-align:center">${avatar(c,84)}<h3 style="color:#fff;font-s
 const wishes=WISHES.filter(w=>w[0]<=state.vol);
 return `<section class="card"><h2>Z戦士タイプ診断</h2>${body}
 ${state.history.length?`<h3>診断履歴</h3>${state.history.slice(-5).reverse().map(h=>`<div class="rankrow"><span class="grow">${esc(h.date)}：${esc(h.name)}</span><b class="num">${fmt(h.power)}</b></div>`).join("")}`:""}</section>
-<section class="card"><h2>願い事アーカイブ（シェンロン・ログ）</h2><p class="small">第${state.vol}巻までに叶えられた願い ${wishes.length}件</p>
-${wishes.map(w=>`<div class="rankrow"><span class="rank num">${w[0]}巻</span><div class="grow"><b>${esc(w[1])}</b> <span class="small">${esc(w[2])}</span><div class="small">${esc(w[3])}</div></div></div>`).join("")||'<p class="muted">まだ願いは叶えられていません。</p>'}</section>`;}
+<section class="card"><h2>願い事アーカイブ（シェンロン・ログ）</h2><p class="small">${volName(state.vol)}までに叶えられた願い ${wishes.length}件</p>
+${wishes.map(w=>`<div class="rankrow"><span class="rank num" style="width:auto">${volShort(w[0])}</span><div class="grow"><b>${esc(w[1])}</b> <span class="small">${esc(w[2])}</span><div class="small">${esc(w[3])}</div></div></div>`).join("")||'<p class="muted">まだ願いは叶えられていません。</p>'}</section>`;}
 function startDiag(){state.diag={step:0,scores:{},result:null};render();}
 function answerDiag(id){const cid=diagCandidate(id);state.diag.scores[cid]=(state.diag.scores[cid]||0)+1;state.diag.step++;
 if(state.diag.step>=QUESTIONS.length){const best=Object.entries(state.diag.scores).sort((a,b)=>b[1]-a[1])[0];const c=byId(best[0]);const p=powerAt(c);const power=Math.max(5,Math.round((p?p.max:1000)*(0.5+best[1]/20)));
 state.diag.result={id:best[0],power};state.history.push({date:new Date().toLocaleDateString("ja-JP"),name:c.name,power});save();}
 render();}
 /* ===== Modals ===== */
-function openSheet(html){document.getElementById("sheet").innerHTML=html;document.getElementById("modal").classList.add("open");}
+function openSheet(html){document.getElementById("sheet").innerHTML=html;document.getElementById("modal").classList.add("open");const c=document.querySelector("#sheet .close");if(c){c.setAttribute("aria-label","閉じる");c.focus();}}
 function closeModal(){document.getElementById("modal").classList.remove("open");}
 function openChar(id){const c=byId(id);if(!c||c.debut>state.vol)return;const p=powerAt(c),st=statsAt(c);
-const forms=c.forms.map(f=>f[1]<=state.vol?`<span class="badge off">${esc(f[0])}（${f[1]}巻）</span>`:`<span class="badge">???</span>`).join('<span class="arrow">→</span>');
+const forms=c.forms.map(f=>f[1]<=state.vol?`<span class="badge off">${esc(f[0])}（${volName(f[1])}）</span>`:`<span class="badge">???</span>`).join('<span class="arrow">→</span>');
 openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><div class="row">${avatar(c,64)}<div><h2>${esc(c.name)}</h2><div>${badges(c,p)}</div></div></div>
-<dl class="kv"><dt>初登場</dt><dd>第${c.debut}巻</dd><dt>現在巻の戦闘力</dt><dd class="num">${powerVisible(p)?fmt(p.base)+(p.max>p.base?"（最大 "+fmt(p.max)+"）":""):"考察値非表示"}</dd><dt>所属</dt><dd>${esc(p.aff)}</dd><dt>生死</dt><dd>${p.alive?"生存":"死亡"}</dd><dt>形態</dt><dd>${esc(p.form)}</dd><dt>師匠ライン</dt><dd>${esc(c.master)}</dd><dt>技術評価</dt><dd class="num">${c.tech} / 100</dd><dt>戦績</dt><dd>勝利${st.wins}回・死亡${st.deaths}回・復活${st.revivals}回</dd></dl>
+<dl class="kv"><dt>初登場</dt><dd>${volName(c.debut)}</dd><dt>現在巻の戦闘力</dt><dd class="num">${powerVisible(p)?fmt(p.base)+(p.max>p.base?"（最大 "+fmt(p.max)+"）":""):"考察値非表示"}</dd><dt>所属</dt><dd>${esc(p.aff)}</dd><dt>生死</dt><dd>${p.alive?"生存":"死亡"}</dd><dt>形態</dt><dd>${esc(p.form)}</dd><dt>師匠ライン</dt><dd>${esc(c.master)}</dd><dt>技術評価</dt><dd class="num">${c.tech} / 100</dd><dt>戦績</dt><dd>勝利${st.wins}回・死亡${st.deaths}回・復活${st.revivals}回</dd></dl>
 <h3>変身ツリー</h3><div class="formtree">${forms}</div>
 <h3>代表的な必殺技</h3><p class="muted">${c.moves.map(esc).join(" / ")}</p>
-<h3>師弟・ライバル関係</h3><ul class="list">${c.relations.filter(r=>r[0]<=state.vol).map(r=>`<li>${esc(r[1])}（第${r[0]}巻〜）</li>`).join("")||"<li>—</li>"}</ul>
+<h3>師弟・ライバル関係</h3><ul class="list">${c.relations.filter(r=>r[0]<=state.vol).map(r=>`<li>${esc(r[1])}（${volName(r[0])}〜）</li>`).join("")||"<li>—</li>"}</ul>
 ${c.quoteVol<=state.vol?`<h3>名セリフ</h3><p class="muted">「${esc(c.quote)}」</p>`:""}
-<h3>主な対戦履歴</h3><ul class="list">${c.battles.filter(b=>b[0]<=state.vol).map(b=>`<li>第${b[0]}巻：${esc(b[1])}</li>`).join("")||"<li>—</li>"}</ul>`);}
-function openSearch(){openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><h2>検索</h2><input type="text" id="globalSearch" placeholder="キャラ名で検索（第${state.vol}巻まで）" oninput="searchResults(this.value)"><div id="searchResults" style="margin-top:10px"></div>`);
+<h3>主な対戦履歴</h3><ul class="list">${c.battles.filter(b=>b[0]<=state.vol).map(b=>`<li>${volName(b[0])}：${esc(b[1])}</li>`).join("")||"<li>—</li>"}</ul>`);}
+function openSearch(){openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><h2>検索</h2><input type="text" id="globalSearch" placeholder="キャラ名で検索（${volName(state.vol)}まで）" oninput="searchResults(this.value)"><div id="searchResults" style="margin-top:10px"></div>`);
 setTimeout(()=>{const el=document.getElementById("globalSearch");if(el)el.focus();},50);}
 function searchResults(q){const list=debuted().filter(c=>!q||c.name.includes(q));const maxPower=Math.max(10,...list.map(c=>powerAt(c)).filter(powerVisible).map(p=>p.max));
 document.getElementById("searchResults").innerHTML=list.length?list.map(c=>charRow(c,maxPower)).join(""):'<p class="muted">該当なし</p>';}
 function openSettings(){openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><h2>設定</h2>
 <label class="toggle" style="justify-content:space-between;padding:10px 0">考察値の表示<input type="checkbox" ${state.showEst?"checked":""} onchange="state.showEst=this.checked;save();render()"></label>
-<p class="small">フリーザ編以降など公式数値がない区間の戦闘力は考察値（isEstimated）として扱います。OFFにすると数値を隠します。</p>
+<p class="small">フリーザ編以降および超の戦闘力は公式数値がないため考察値（isEstimated）として扱います。OFFにすると数値を隠します。</p>
 <div class="btnrow"><button class="btn green" onclick="exportData()">JSONエクスポート</button><label class="btn ghost" style="text-align:center">JSONインポート<input type="file" accept="application/json" hidden onchange="importData(this)"></label></div>
 <button class="btn danger" style="margin-top:10px" onclick="resetData()">データリセット</button>
 <p class="small">読了巻数・設定・診断履歴はこの端末のlocalStorageに自動保存されます。インポートは既存データとマージします。</p>`);}
-function exportData(){const data={app:"DRAGON BALL LOG",version:1,exportedAt:new Date().toISOString(),vol:state.vol,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim};
+function exportData(){const data={app:"DRAGON BALL LOG",version:2,exportedAt:new Date().toISOString(),vol:state.vol,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,homeAll:state.homeAll};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="dragon-ball-log.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function importData(input){const file=input.files&&input.files[0];if(!file)return;file.text().then(t=>{const d=JSON.parse(t);
-if(d.vol)state.vol=Math.max(state.vol,Math.min(42,+d.vol));if(typeof d.showEst==="boolean")state.showEst=d.showEst;
+if(!d||typeof d!=="object")throw new Error("invalid");if(d.vol)state.vol=Math.max(state.vol,Math.min(MAX_VOL,+d.vol));if(d.rank&&typeof d.rank==="object")state.rank={...state.rank,...d.rank};if(typeof d.homeAll==="boolean")state.homeAll=d.homeAll;if(typeof d.showEst==="boolean")state.showEst=d.showEst;
 if(typeof d.logScale==="boolean")state.logScale=d.logScale;if(typeof d.statsLog==="boolean")state.statsLog=d.statsLog;
 if(Array.isArray(d.history)){const seen=new Set(state.history.map(h=>h.date+"|"+h.name+"|"+h.power));d.history.forEach(h=>{const k=h.date+"|"+h.name+"|"+h.power;if(!seen.has(k)){state.history.push(h);seen.add(k);}});}
 save();closeModal();render();alert("インポートしました（既存データとマージ済み）");}).catch(()=>alert("JSONを読み込めませんでした"));}
 function resetData(){if(!confirm("読了巻数・設定・診断履歴をリセットしますか？"))return;localStorage.removeItem(KEY);
-state={vol:42,tab:"home",logScale:true,statsLog:true,showEst:true,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,kaioken:1,partner:""},diag:null};save();closeModal();render();}
+state={vol:42,tab:"home",logScale:true,statsLog:true,showEst:true,homeAll:false,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false},diag:null};save();closeModal();render();}
 /* ===== Shell ===== */
 const TABS=[["home","◉","読了"],["stats","▦","戦闘力統計"],["dex","▤","キャラ図鑑"],["map","◎","レーダー地図"],["diag","★","Z戦士診断"]];
 function goTab(tab){state.tab=tab;save();render();window.scrollTo({top:0});}
@@ -370,10 +525,14 @@ if(typeof document!=="undefined"&&document.getElementById("app")){
 document.getElementById("searchBtn").addEventListener("click",openSearch);
 document.getElementById("settingsBtn").addEventListener("click",openSettings);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeModal();
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".charrow,.radarwrap")){e.preventDefault();e.target.click();}
+});
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 }
-globalThis.__DBL={CHARS,VOLUMES,SPOTS,WISHES,QUESTIONS,state,powerAt,statsAt,debuted,renderHome,renderStats,renderDex,renderMap,renderDiag,arcOf};
+globalThis.__DBL={CHARS,VOLUMES,SPOTS,WISHES,QUESTIONS,ARCS,MAX_VOL,state,powerAt,statsAt,debuted,renderHome,renderStats,renderDex,renderMap,renderDiag,arcOf,volName,powerRanking};
 </script>
 </body>
 </html>
