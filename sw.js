@@ -1,4 +1,4 @@
-const CACHE = "dragon-ball-log-v8";
+const CACHE = "dragon-ball-log-v9";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
