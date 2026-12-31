@@ -29,7 +29,6 @@ main{max-width:480px;margin:auto;padding:14px 12px 24px}
 .card h2{font-size:14px;letter-spacing:.1em;margin:0 0 10px;color:#fff}.card h3{font-size:12px;letter-spacing:.08em;margin:14px 0 8px;color:var(--orange2)}
 .muted{color:var(--muted);font-size:12px;line-height:1.6}.small{font-size:11px;color:var(--muted);line-height:1.5}
 .row{display:flex;align-items:center;gap:8px}.grow{flex:1;min-width:0}.right{text-align:right}
-.volbig{font-size:34px;font-weight:800;color:var(--orange2);line-height:1}.volbig small{font-size:13px;color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--orange);height:36px;cursor:pointer}
 input.volrange{-webkit-appearance:none;appearance:none;background:transparent;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0}
 input.volrange::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--p,64%),#263449 var(--p,64%))}
@@ -73,13 +72,12 @@ select,input[type=text],input[type=number]{width:100%;background:#0e1622;color:v
 .sheet h2{margin:0 0 8px;font-size:17px}.close{float:right}
 .kv{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:13px;margin:10px 0}.kv dt{color:var(--muted)}.kv dd{margin:0}
 .list{margin:6px 0;padding-left:18px;font-size:13px;line-height:1.7}
-.radarwrap{display:flex;gap:12px;align-items:center;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 .rankrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(36,48,66,.7);font-size:13px}.rank{width:26px;color:var(--orange2);font-weight:800;text-align:center}
 .spot{cursor:pointer}.spot text{fill:#dfffe9;font-size:11px;paint-order:stroke;stroke:#062b16;stroke-width:3px}
 .formtree{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arrow{color:var(--orange2)}
-.rankctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rankctl label{font-size:11px;color:var(--muted)}.medal{font-size:15px}.charrow:focus,.radarwrap:focus,.spot:focus{outline:2px solid var(--green);outline-offset:2px}.showmore{margin-top:10px}
-@media(max-width:390px){.htitle b{font-size:14px}.tabbtn{font-size:9px}.card{padding:12px}.volbig{font-size:30px}.volmeta{width:98px}.volmeta b{font-size:12px}}
+.rankctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rankctl label{font-size:11px;color:var(--muted)}.medal{font-size:15px}.charrow:focus,.spot:focus{outline:2px solid var(--green);outline-offset:2px}.showmore{margin-top:10px}
+@media(max-width:390px){.htitle b{font-size:14px}.tabbtn{font-size:9px}.card{padding:12px}.volmeta{width:98px}.volmeta b{font-size:12px}}
 @media(min-width:700px){
 body{padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(142px + env(safe-area-inset-bottom))}
 .hwrap,main,.nwrap,.volbar{max-width:920px}
@@ -102,7 +100,6 @@ main{padding:20px 24px 32px}
 .spotlist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 .spotlist>p{grid-column:1/-1}
 .grid3{gap:12px}
-.radarwrap>svg{width:160px;height:160px;flex:0 0 auto}
 .card>svg{display:block;margin-left:auto;margin-right:auto;max-width:760px}
 .modal{align-items:center;padding:24px}
 .sheet{max-width:680px;border-radius:20px;padding:22px 24px}
@@ -118,9 +115,6 @@ main{padding:24px 32px 36px}
 main[data-tab="stats"]{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 main[data-tab="stats"]>.card{margin:0}
 main[data-tab="stats"]>.card:last-child{grid-column:1/-1}
-#homeDynamic{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:start}
-#homeDynamic>.card{margin:0}
-#homeDynamic>.card:nth-child(2){grid-row:span 2}
 .card>svg{max-width:840px}
 .sheet{max-width:760px}
 }
@@ -139,7 +133,7 @@ body{padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:calc(116px
 <body>
 <header><div class="hwrap">
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" shape-rendering="geometricPrecision"><defs><radialGradient id="logoBall" cx="36%" cy="30%" r="76%"><stop offset="0%" stop-color="#FFE082"/><stop offset="18%" stop-color="#FFCA28"/><stop offset="42%" stop-color="#FF9800"/><stop offset="68%" stop-color="#FB8C00"/><stop offset="88%" stop-color="#F57C00"/><stop offset="100%" stop-color="#E65100"/></radialGradient><radialGradient id="logoHi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".55"/><stop offset="55%" stop-color="#fff" stop-opacity=".22"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="logoClip"><circle cx="24" cy="24" r="21"/></clipPath></defs><circle cx="24" cy="24" r="21" fill="url(#logoBall)"/><g clip-path="url(#logoClip)"><ellipse cx="17.5" cy="13.5" rx="10" ry="5.5" fill="url(#logoHi)" transform="rotate(-28 17.5 13.5)"/></g><circle cx="24" cy="24" r="20.8" fill="none" stroke="#FFCC80" stroke-opacity=".35" stroke-width=".4"/><g fill="#E53935" stroke="#C62828" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round"><polygon points="18.0,13.4 19.2,16.4 22.4,16.6 19.9,18.6 20.7,21.7 18.0,20.0 15.3,21.7 16.1,18.6 13.6,16.6 16.8,16.4"/><polygon points="30.0,13.4 31.2,16.4 34.4,16.6 31.9,18.6 32.7,21.7 30.0,20.0 27.3,21.7 28.1,18.6 25.6,16.6 28.8,16.4"/><polygon points="18.0,25.4 19.2,28.4 22.4,28.6 19.9,30.6 20.7,33.7 18.0,32.0 15.3,33.7 16.1,30.6 13.6,28.6 16.8,28.4"/><polygon points="30.0,25.4 31.2,28.4 34.4,28.6 31.9,30.6 32.7,33.7 30.0,32.0 27.3,33.7 28.1,30.6 25.6,28.6 28.8,28.4"/></g></svg>
-<div class="htitle"><b>DRAGON BALL LOG</b><span>ドラゴンボール・ログ / PWA v9.0</span></div>
+<div class="htitle"><b>DRAGON BALL LOG</b><span>ドラゴンボール・ログ / PWA v10.0</span></div>
 <button class="iconbtn" id="searchBtn" aria-label="検索">⌕</button>
 <button class="iconbtn" id="settingsBtn" aria-label="設定">⚙</button>
 </div></header>
@@ -523,12 +517,13 @@ const KEY="dragonBallLog.v1";
 const MAX_VOL=66;
 const volName=v=>v<=42?`原作${v}巻`:`超${v-42}巻`;
 const volShort=v=>v<=42?`${v}巻`:`超${v-42}巻`;
-let state={vol:42,tab:"home",logScale:true,statsLog:true,showEst:true,homeAll:false,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false}};
+let state={vol:42,tab:"power",logScale:true,statsLog:true,showEst:true,homeAll:false,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state={...state,...s,filters:{...state.filters,...(s.filters||{})},sim:{...state.sim,...(s.sim||{})},rank:{...state.rank,...(s.rank||{})}};}catch(e){}
 state.vol=Math.min(MAX_VOL,Math.max(1,+state.vol||42));
 delete state.diag;
 if(state.tab==="diag")state.tab="stats";
-if(!["home","power","stats","dex","map"].includes(state.tab))state.tab="home";
+if(state.tab==="home")state.tab="power";
+if(!["power","stats","dex","map"].includes(state.tab))state.tab="power";
 if(!Array.isArray(state.history))state.history=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({vol:state.vol,tab:state.tab,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,homeAll:state.homeAll}));}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -544,9 +539,7 @@ function avatar(c,size=42){return `<svg class="avatar" width="${size}" height="$
 function badges(c,p){return `<span class="badge">${esc(c.race)}</span><span class="badge ${p&&p.alive?"alive":"dead"}">${p&&p.alive?"生存":"死亡"}</span>${p?`<span class="badge ${p.est?"est":"off"}">${p.est?"考察値":"公式値"}</span>`:""}`;}
 function charRow(c,maxPower){const p=powerAt(c);const vis=powerVisible(p);const w=vis?Math.max(2,scaleVal(p.max,maxPower,state.logScale)*100):0;
 return `<div class="charrow" onclick="openChar('${c.id}')" role="button" tabindex="0">${avatar(c)}<div class="grow"><div class="row"><b class="grow">${esc(c.name)}</b><span class="powernum num">${vis?fmt(p.base):"考察値非表示"}</span></div><div class="small">${esc(p?p.form:"")} ${vis&&p.max>p.base?`<span class="maxnum">最大 ${fmt(p.max)}</span>`:""}</div><div class="barwrap"><div class="bar" style="width:${w}%"></div></div><div>${badges(c,p)}</div></div></div>`;}
-function radarSVG(size=112){let stars="";const pts=[[30,35],[58,25],[72,55],[45,70],[25,62]];pts.forEach((p,i)=>{stars+=`<path d="M${p[0]} ${p[1]-6}l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#FF9800"/>`;});
-return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#062b16" stroke="#00E676" stroke-width="2"/><circle cx="50" cy="50" r="32" fill="none" stroke="#00E676" opacity=".5"/><circle cx="50" cy="50" r="17" fill="none" stroke="#00E676" opacity=".5"/><path d="M50 3v94M3 50h94M17 17l66 66M83 17L17 83" stroke="#00E676" opacity=".35"/>${stars}</svg>`;}
-/* ===== Home ===== */
+/* ===== Power distribution ===== */
 function powerDistributionCard(refresh){const list=debuted().map(c=>({c,p:powerAt(c)})).filter(x=>x.p).sort((a,b)=>(powerVisible(b.p)?b.p.max:-1)-(powerVisible(a.p)?a.p.max:-1));
 const maxPower=Math.max(10,...list.filter(x=>powerVisible(x.p)).map(x=>x.p.max));
 const bins=new Array(12).fill(0);list.filter(x=>powerVisible(x.p)).forEach(x=>{const i=Math.min(11,Math.floor(scaleVal(x.p.max,maxPower,state.logScale)*12));bins[i]++;});
@@ -557,26 +550,14 @@ return `<section class="card"><div class="row"><h2 class="grow">スカウター�
 <p class="small">登場済み ${list.length}名を戦闘力（最大値）順に表示。考察値は設定でON/OFFできます。</p>
 <div class="charlist">${(state.homeAll?list:list.slice(0,15)).map(x=>charRow(x.c,maxPower)).join("")}</div>${list.length>15?`<button class="btn ghost showmore" onclick="state.homeAll=!state.homeAll;save();${refresh}">${state.homeAll?"上位15名だけ表示":`全${list.length}名を表示`}</button>`:""}</section>`;}
 function refreshPower(){const el=document.getElementById("powerDynamic");if(el)el.innerHTML=powerDistributionCard("refreshPower()");syncVolUI();}
-function homeDynamic(){const v=state.vol,vol=VOLUMES[v-1];
-return `<section class="card"><div class="row"><div class="grow"><div class="small">${arcOf(v)}</div><h2 style="margin:2px 0">${esc(vol[1])}</h2><p class="muted" style="margin:4px 0">${esc(vol[2])}</p></div><div class="volbig num">${v<=42?v:"超"+(v-42)}<small>巻</small></div></div>
-<dl class="kv"><dt>主要エリア</dt><dd>${esc(vol[3])}</dd><dt>決戦地</dt><dd>${esc(vol[4])}</dd><dt>死亡者</dt><dd>${esc(vol[5])}</dd><dt>次へのフラグ</dt><dd>${esc(vol[6])}</dd></dl></section>
-${powerDistributionCard("refreshHome()")}
-<section class="card"><div class="radarwrap" onclick="goTab('map')" role="button" tabindex="0">${radarSVG()}<div class="grow"><h2>ミニ・ドラゴンレーダー</h2><p class="muted" style="margin:0">主要エリア：${esc(vol[3])}<br>決戦地：${esc(vol[4])}<br>死亡者：${esc(vol[5])}<br>次編へのフラグ：${esc(vol[6])}</p><p class="small">タップでレーダー地図へ ›</p></div></div></section>`;}
-function arcChipsHTML(){return ARCS.filter(a=>a[1]<=42||a[1]<=state.vol).map(a=>`<button class="chip ${arcOf(state.vol)===a[0]?"on":""}" data-arc="${a[0]}" onclick="setVol(${a[1]})">${a[0]} ${volShort(a[1])}${a[1]!==a[2]?"–"+volShort(a[2]):""}</button>`).join("")+(state.vol===42?`<button class="chip green" onclick="setVol(43)">超編へ ›</button>`:"");}
-function renderHome(){return `<section class="card"><div class="row"><h2 class="grow">読了スライダー</h2><span class="badge off">原作42巻＋超24巻</span></div>
-<div class="arcchips" id="arcChips">${arcChipsHTML()}</div>
-<input id="volSlider" class="volrange" type="range" min="1" max="66" step="1" value="${state.vol}" aria-label="読了巻数" oninput="setVol(this.value,this)" onchange="commitVol(this)">
-<div class="row small"><span>原作1巻</span><span class="grow" style="text-align:center" id="volLabel">${volName(state.vol)} / ${arcOf(state.vol)}</span><span>超24巻</span></div>
-<p class="small">原作42巻の次が超1巻です。超の情報は原作42巻を過ぎてから解放されます。超の戦闘力は公式値がないため相対比較用の考察値です。地球人などは原作終盤からの伸びを抑え、作中の相対順位に合わせて調整しています。</p></section><div id="homeDynamic">${homeDynamic()}</div>`;}
 /* Slider responsiveness: thumb/labels update immediately on every input;
    the heavy body render is throttled (at most ~10x/sec while dragging,
    final render on release) and localStorage writes are debounced, so
    dragging never blocks on rendering or saving. */
 let volRenderTimer=0,volSaveTimer=0,lastRenderedVol=null,renderedNavTab=null;
 function paintSlider(el){if(el)el.style.setProperty("--p",((state.vol-1)/(MAX_VOL-1)*100)+"%");}
-function syncVolUI(source){const g=document.getElementById("globalVolSlider");if(g&&g!==source&&+g.value!==state.vol)g.value=state.vol;paintSlider(g);const n=document.getElementById("globalVolName");if(n&&n.textContent!==volName(state.vol))n.textContent=volName(state.vol);const a=document.getElementById("globalVolArc");if(a&&a.textContent!==arcOf(state.vol)){a.textContent=arcOf(state.vol);a.title=arcOf(state.vol);}const s=document.getElementById("volSlider");if(s&&s!==source&&+s.value!==state.vol)s.value=state.vol;paintSlider(s);const l=document.getElementById("volLabel");if(l)l.textContent=`${volName(state.vol)} / ${arcOf(state.vol)}`;}
-function refreshHome(){const el=document.getElementById("homeDynamic");if(el)el.innerHTML=homeDynamic();const ac=document.getElementById("arcChips");if(ac)ac.innerHTML=arcChipsHTML();syncVolUI();}
-function renderVolBody(){if(lastRenderedVol===state.vol)return;const y=window.scrollY;if(state.tab==="home")refreshHome();else render();lastRenderedVol=state.vol;if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
+function syncVolUI(source){const g=document.getElementById("globalVolSlider");if(g&&g!==source&&+g.value!==state.vol)g.value=state.vol;paintSlider(g);const n=document.getElementById("globalVolName");if(n&&n.textContent!==volName(state.vol))n.textContent=volName(state.vol);const a=document.getElementById("globalVolArc");if(a&&a.textContent!==arcOf(state.vol)){a.textContent=arcOf(state.vol);a.title=arcOf(state.vol);}}
+function renderVolBody(){if(lastRenderedVol===state.vol)return;const y=window.scrollY;render();lastRenderedVol=state.vol;if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
 function scheduleVolRender(){if(volRenderTimer)return;volRenderTimer=setTimeout(()=>{volRenderTimer=0;requestAnimationFrame(renderVolBody);},100);}
 function scheduleSave(){clearTimeout(volSaveTimer);volSaveTimer=setTimeout(()=>{volSaveTimer=0;save();},300);}
 function flushSave(){if(volSaveTimer){clearTimeout(volSaveTimer);volSaveTimer=0;save();}}
@@ -697,28 +678,28 @@ if(typeof d.logScale==="boolean")state.logScale=d.logScale;if(typeof d.statsLog=
 if(Array.isArray(d.history)){const seen=new Set(state.history.map(h=>h.date+"|"+h.name+"|"+h.power));d.history.forEach(h=>{const k=h.date+"|"+h.name+"|"+h.power;if(!seen.has(k)){state.history.push(h);seen.add(k);}});}
 save();closeModal();render();alert("インポートしました（既存データとマージ済み）");}).catch(()=>alert("JSONを読み込めませんでした"));}
 function resetData(){if(!confirm("読了巻数・設定をリセットしますか？"))return;const history=state.history;localStorage.removeItem(KEY);
-state={vol:42,tab:"home",logScale:true,statsLog:true,showEst:true,homeAll:false,history,stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false}};save();closeModal();render();}
+state={vol:42,tab:"power",logScale:true,statsLog:true,showEst:true,homeAll:false,history,stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false}};save();closeModal();render();}
 /* ===== Shell ===== */
-const TABS=[["home","◉","読了"],["power","▦","戦闘力"],["stats","▤","統計"],["dex","▥","キャラ図鑑"],["map","◎","レーダー地図"]];
+const TABS=[["power","▦","戦闘力"],["stats","▤","統計"],["dex","▥","キャラ図鑑"],["map","◎","レーダー地図"]];
 function goTab(tab){state.tab=tab;save();render();window.scrollTo({top:0});}
 function render(){const app=document.getElementById("app");if(!app)return;app.dataset.tab=state.tab;
 if(volRenderTimer){clearTimeout(volRenderTimer);volRenderTimer=0;}
 if(renderedNavTab!==state.tab){renderedNavTab=state.tab;document.getElementById("nav").innerHTML=TABS.map(t=>`<button class="tabbtn ${state.tab===t[0]?"on":""}" onclick="goTab('${t[0]}')" aria-current="${state.tab===t[0]}"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("");}
-app.innerHTML=state.tab==="power"?renderPower():state.tab==="stats"?renderStats():state.tab==="dex"?renderDex():state.tab==="map"?renderMap():renderHome();lastRenderedVol=state.vol;syncVolUI();}
+app.innerHTML=state.tab==="power"?renderPower():state.tab==="stats"?renderStats():state.tab==="dex"?renderDex():state.tab==="map"?renderMap():renderPower();lastRenderedVol=state.vol;syncVolUI();}
 if(typeof document!=="undefined"&&document.getElementById("app")){
 document.getElementById("searchBtn").addEventListener("click",openSearch);
 document.getElementById("settingsBtn").addEventListener("click",openSettings);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeModal();
-  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".charrow,.radarwrap")){e.preventDefault();e.target.click();}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".charrow")){e.preventDefault();e.target.click();}
 });
 render();
 window.addEventListener("pagehide",flushSave);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSave();});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 }
-globalThis.__DBL={CHARS,VOLUMES,SPOTS,WISHES,ARCS,MAX_VOL,TABS,state,powerAt,statsAt,debuted,renderHome,renderPower,renderStats,renderDex,renderMap,wishArchive,arcOf,volName,powerRanking,setVol,commitVol,syncVolUI,render,goTab};
+globalThis.__DBL={CHARS,VOLUMES,SPOTS,WISHES,ARCS,MAX_VOL,TABS,state,powerAt,statsAt,debuted,renderPower,renderStats,renderDex,renderMap,wishArchive,arcOf,volName,powerRanking,setVol,commitVol,syncVolUI,render,goTab};
 </script>
 </body>
 </html>
