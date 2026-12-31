@@ -89,6 +89,18 @@ select,input[type=text],input[type=number]{width:100%;background:#0e1622;color:v
 .spot{cursor:pointer}.spot text{fill:#dfffe9;font-size:11px;paint-order:stroke;stroke:#062b16;stroke-width:3px}
 .formtree{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arrow{color:var(--orange2)}
 .rankctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rankctl label{font-size:11px;color:var(--muted)}.medal{font-size:15px}.charrow:focus,.spot:focus{outline:2px solid var(--green);outline-offset:2px}.showmore{margin-top:10px}
+.formrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(36,48,66,.7);cursor:pointer;min-width:0}
+.formrow:first-of-type{border-top:0}
+.formrow .grow{min-width:0}
+.formname{font-weight:700;color:#fff;overflow-wrap:anywhere}
+.formmeta{font-size:11px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.vsgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:10px}
+.vsbox{background:#0e1622;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;min-width:0;cursor:pointer}
+.vsbox b{display:block;color:#fff;font-size:13px;overflow-wrap:anywhere}
+.vsbox .powernum{display:block;margin-top:4px}
+.vsmark{align-self:center;color:var(--orange2);font-weight:800;font-size:13px}
+.formctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.formctl label{font-size:11px;color:var(--muted)}
 @media(max-width:390px){.htitle b{font-size:14px}.tabbtn{font-size:10px;letter-spacing:0}.arcbar{padding-left:10px;padding-right:10px}.card{padding:12px}.volmeta{width:98px}.volmeta b{font-size:12px}}
 @media(min-width:700px){
 body{padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(182px + env(safe-area-inset-bottom))}
@@ -148,7 +160,7 @@ body{padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:calc(150px
 <body>
 <header><div class="hwrap">
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" shape-rendering="geometricPrecision"><defs><radialGradient id="logoBall" cx="36%" cy="30%" r="76%"><stop offset="0%" stop-color="#FFE082"/><stop offset="18%" stop-color="#FFCA28"/><stop offset="42%" stop-color="#FF9800"/><stop offset="68%" stop-color="#FB8C00"/><stop offset="88%" stop-color="#F57C00"/><stop offset="100%" stop-color="#E65100"/></radialGradient><radialGradient id="logoHi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".55"/><stop offset="55%" stop-color="#fff" stop-opacity=".22"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="logoClip"><circle cx="24" cy="24" r="21"/></clipPath></defs><circle cx="24" cy="24" r="21" fill="url(#logoBall)"/><g clip-path="url(#logoClip)"><ellipse cx="17.5" cy="13.5" rx="10" ry="5.5" fill="url(#logoHi)" transform="rotate(-28 17.5 13.5)"/></g><circle cx="24" cy="24" r="20.8" fill="none" stroke="#FFCC80" stroke-opacity=".35" stroke-width=".4"/><g fill="#E53935" stroke="#C62828" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round"><polygon points="18.0,13.4 19.2,16.4 22.4,16.6 19.9,18.6 20.7,21.7 18.0,20.0 15.3,21.7 16.1,18.6 13.6,16.6 16.8,16.4"/><polygon points="30.0,13.4 31.2,16.4 34.4,16.6 31.9,18.6 32.7,21.7 30.0,20.0 27.3,21.7 28.1,18.6 25.6,16.6 28.8,16.4"/><polygon points="18.0,25.4 19.2,28.4 22.4,28.6 19.9,30.6 20.7,33.7 18.0,32.0 15.3,33.7 16.1,30.6 13.6,28.6 16.8,28.4"/><polygon points="30.0,25.4 31.2,28.4 34.4,28.6 31.9,30.6 32.7,33.7 30.0,32.0 27.3,33.7 28.1,30.6 25.6,28.6 28.8,28.4"/></g></svg>
-<div class="htitle"><b>DRAGON BALL LOG</b><span>ドラゴンボール・ログ / PWA v11.0</span></div>
+<div class="htitle"><b>DRAGON BALL LOG</b><span>ドラゴンボール・ログ / PWA v12.0</span></div>
 <button class="iconbtn" id="searchBtn" aria-label="検索">⌕</button>
 <button class="iconbtn" id="settingsBtn" aria-label="設定">⚙</button>
 </div></header>
@@ -532,8 +544,8 @@ const KEY="dragonBallLog.v1";
 const MAX_VOL=66;
 const volName=v=>v<=42?`原作${v}巻`:`超${v-42}巻`;
 const volShort=v=>v<=42?`${v}巻`:`超${v-42}巻`;
-let state={vol:42,maxVol:42,tab:"power",logScale:true,statsLog:true,showEst:true,homeAll:false,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state={...state,...s,filters:{...state.filters,...(s.filters||{})},sim:{...state.sim,...(s.sim||{})},rank:{...state.rank,...(s.rank||{})}};}catch(e){}
+let state={vol:42,maxVol:42,tab:"power",logScale:true,statsLog:true,showEst:true,homeAll:false,history:[],stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false},form:{a:"",b:"",cat:"all",showAll:false}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state={...state,...s,filters:{...state.filters,...(s.filters||{})},sim:{...state.sim,...(s.sim||{})},rank:{...state.rank,...(s.rank||{})},form:{...state.form,...(s.form||{})}};}catch(e){}
 state.vol=Math.min(MAX_VOL,Math.max(1,+state.vol||42));
 state.maxVol=Math.min(MAX_VOL,Math.max(state.vol,+state.maxVol||state.vol));
 delete state.diag;
@@ -541,7 +553,7 @@ if(state.tab==="diag")state.tab="stats";
 if(state.tab==="home")state.tab="power";
 if(!["power","stats","dex","map"].includes(state.tab))state.tab="power";
 if(!Array.isArray(state.history))state.history=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({vol:state.vol,maxVol:state.maxVol,tab:state.tab,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,homeAll:state.homeAll}));}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({vol:state.vol,maxVol:state.maxVol,tab:state.tab,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,form:state.form,homeAll:state.homeAll}));}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>{if(n==null||isNaN(n))return"—";if(n>=1e16)return (n/1e16).toLocaleString("ja-JP",{maximumFractionDigits:2})+"京";if(n>=1e12)return (n/1e12).toLocaleString("ja-JP",{maximumFractionDigits:2})+"兆";if(n>=1e8)return (n/1e8).toLocaleString("ja-JP",{maximumFractionDigits:2})+"億";if(n>=1e4)return (n/1e4).toLocaleString("ja-JP",{maximumFractionDigits:1})+"万";return Math.round(n).toLocaleString("ja-JP");};
 const byId=id=>CHARS.find(c=>c.id===id);
@@ -577,6 +589,328 @@ function scheduleSave(){clearTimeout(volSaveTimer);volSaveTimer=setTimeout(()=>{
 function flushSave(){if(volSaveTimer){clearTimeout(volSaveTimer);volSaveTimer=0;save();}}
 function setVol(v,source){const next=Math.min(MAX_VOL,Math.max(1,Math.round(+v)||1));const fromSlider=!!(source&&source.type==="range");if(next===state.vol&&fromSlider){syncVolUI(source);return;}state.vol=next;if(next>state.maxVol)state.maxVol=next;syncVolUI(fromSlider?source:null);if(fromSlider){scheduleSave();scheduleVolRender();}else{flushSave();save();if(volRenderTimer){clearTimeout(volRenderTimer);volRenderTimer=0;}renderVolBody();}}
 function commitVol(source){flushSave();if(volRenderTimer){clearTimeout(volRenderTimer);volRenderTimer=0;}syncVolUI(source);renderVolBody();}
+
+/* ===== Transformation forms =====
+   Form power = the largest value recorded for that form up to the read
+   volume. Forms without a matching power record are estimated from the
+   base value at their debut volume times the stage multiplier (capped at
+   that volume's recorded maximum) and flagged as estimates. Super values
+   have no official figures and remain relative estimates. */
+const FORM_STAGES=[
+["normal","通常","×1",1,1,"変身前の素の状態"],
+["oozaru","大猿","×10",10,1,"満月で大猿化するサイヤ人の形態"],
+["kaioken","界王拳","×2〜20",2,18,"体への負担と引き換えに戦闘力を倍増させる"],
+["ssj","超サイヤ人","×50",50,24,"サイヤ人の伝説の形態"],
+["ssj_grade","超サイヤ人（筋肉増強段階）","×60〜75（目安）",60,30,"パワーは上がるが速度が落ちる段階"],
+["absorption","吸収による進化","吸収相手による",1,30,"人造人間や戦士を吸収して進化する"],
+["ssj2","超サイヤ人2","×100",100,33,"超サイヤ人の壁を超えた形態"],
+["ssj3","超サイヤ人3","×400",400,37,"消耗が激しいが圧倒的なパワーの形態"],
+["fusion_dance","フュージョン","合体前の合計を大きく超える（目安）",1,37,"2人の気が揃ったときの合体"],
+["potential","潜在能力解放","個人差が大きい",1,38,"老界王神や神龍の力で潜在能力を引き出す"],
+["potara","ポタラ合体","合体前の合計を大きく超える（目安）",1,39,"ポタラによる合体"],
+["fusion_other","同化・合体","相手の力を取り込む",1,23,"ナメック星人の同化や界王神の合体など"],
+["god","超サイヤ人ゴッド","×1000（目安）",1000,43,"神の気をまとう形態。倍率は通常時の定義で目安"],
+["golden","ゴールデンフリーザ","最終形態を大きく超える（目安）",1,44,"フリーザの修行で得た黄金の形態"],
+["blue","超サイヤ人ブルー","×5000（目安）",5000,44,"ゴッドの気をまとった超サイヤ人。倍率は目安"],
+["rose","超サイヤ人ロゼ","ブルー相当（目安）",5000,47,"ゴクウブラックの神の気をまとう形態"],
+["ui_sign","身勝手の極意・兆","ブルーを大きく超える（目安）",1,50,"身勝手の極意の入口"],
+["blue_evo","超サイヤ人ブルー（限界突破）","ブルー超え（目安）",1,51,"ベジータが限界を超えたブルー"],
+["ui","身勝手の極意","兆を大きく超える（目安）",1,51,"体が勝手に動く神の御業"],
+["ue","我儘の極意","ブルーを大きく超える（目安）",1,58,"破壊神の力に寄せたベジータの形態"],
+["black","ブラックフリーザ","ゴールデンを大きく超える（目安）",1,61,"精神と時の部屋の修行で得た形態"],
+["orange","オレンジピッコロ","潜在能力解放を大きく超える（目安）",1,63,"ピッコロの潜在能力をさらに引き出した形態"],
+["beast","ビースト","潜在能力解放を大きく超える（目安）",1,64,"悟飯の怒りが爆発した最強形態"]
+];
+const FORM_STAGE_MAP=Object.fromEntries(FORM_STAGES.map(x=>[x[0],x]));
+const FORM_POWER_OVERRIDE={
+"freeza|第二形態":1060000,"freeza|第三形態":2000000,"frost|第一形態":10000000000,
+"piccolo|潜在能力解放":80000000000,"broly|怒り":1000000000000000,
+"kale|超サイヤ人（暴走）":2500000000000,"caulifla|超サイヤ人":750000000000,
+"gotenks|超サイヤ人":1250000000,"gohan|大猿":10000,"launch|凶暴化":15,"gas|暴走":3000000000000000
+};
+const FORM_DESC={
+"大猿":"満月の光で大猿化した姿。戦闘力は通常時の10倍になる。",
+"界王拳":"界王様から伝授された、体への負担と引き換えに戦闘力を倍増させる技。",
+"超サイヤ人":"怒りなどをきっかけに覚醒する、サイヤ人の伝説の形態。通常時の50倍。",
+"超サイヤ人2":"超サイヤ人の壁を超えた形態。通常時の100倍。",
+"超サイヤ人3":"髪が伸び、眉が消える形態。通常時の400倍だが消耗が激しい。",
+"超ベジータ":"超サイヤ人の筋肉増強段階。パワーは上がるが速度が落ちる。",
+"超トランクス":"超サイヤ人の筋肉増強段階。パワーは上がるが速度が落ちる。",
+"超サイヤ人ゴッド":"神の気をまとう形態。ビルスとの戦いで悟空が到達した。",
+"超サイヤ人ブルー":"ゴッドの気をまとったまま超サイヤ人になった形態。",
+"超サイヤ人ブルー（限界突破）":"ベジータがブルーの限界を超えた形態。",
+"超サイヤ人ロゼ":"ゴクウブラックが神の気をまとって変身する、バラ色の形態。",
+"超サイヤ人怒り":"未来トランクスが怒りで到達した、超サイヤ人2を超える形態。",
+"超サイヤ人（暴走）":"ケールが理性を失って暴走する、伝説の超サイヤ人に近い形態。",
+"超サイヤ人フルパワー":"ブロリーが力を最大まで解放した形態。",
+"身勝手の極意・兆":"身勝手の極意の入口。回避は極まるが攻撃はまだ未完成。",
+"身勝手の極意":"体が勝手に最適な動きをする、神の御業に近い境地。",
+"我儘の極意":"ダメージを受けるほど強くなる、破壊神の力に寄せたベジータの形態。",
+"潜在能力解放":"潜在能力を引き出された状態。悟飯は老界王神、ピッコロは神龍の力による。",
+"ビースト":"悟飯の怒りが爆発して到達した最強形態。髪が銀色に逆立つ。",
+"オレンジピッコロ":"ピッコロの潜在能力をさらに引き出した、巨体でオレンジ色の形態。",
+"ゴールデンフリーザ":"フリーザが修行で得た黄金の形態。ブルー悟空と互角以上に戦った。",
+"ブラックフリーザ":"精神と時の部屋で10年修行したフリーザの形態。悟空とベジータを一撃で倒した。",
+"第一形態":"力を抑えた第一の姿。",
+"第二形態":"変身して巨体化した第二の姿。",
+"第三形態":"さらに変身した第三の姿。",
+"最終形態":"抑えていた力を解放した真の姿。",
+"フルパワー":"最終形態で全力を解放した状態。消耗が激しい。",
+"完全体":"17号と18号を吸収して完成したセルの姿。",
+"超完全体":"自爆から再生し、超サイヤ人2の力を得たセルの姿。",
+"善ブウ":"魔人ブウの善の心が残った姿。のちに地球で暮らす。",
+"悪ブウ":"善と悪に分かれたブウが善ブウを吸収した姿。",
+"ブウ（吸収後）":"ゴテンクスや悟飯などを吸収し、知能と力を増したブウ。",
+"純粋ブウ":"吸収した者たちが切り離され、純粋な悪だけが残ったブウ。",
+"超ベジット":"ポタラ合体したベジットが超サイヤ人になった姿。ブウを圧倒した。",
+"合体ザマス":"ゴクウブラックとザマスがポタラで合体した姿。",
+"ケフラ":"カリフラとケールがポタラで合体した姿。力の大会で悟飯と互角に戦った。",
+"ネイルと融合":"瀕死のネイルと融合し、戦闘力が跳ね上がったピッコロ。",
+"神と融合":"神様と再び一つになり、真のナメック星人に戻ったピッコロ。",
+"キビトと合体":"ポタラでキビトと合体した界王神。",
+"界王神と合体":"ポタラで界王神と合体したキビト。",
+"セブンスリー吸収":"セブンスリーを吸収し、メルスの能力まで取り込んだモロ。",
+"地球融合":"地球そのものと融合したモロ。地球を壊さずに倒す必要があった。",
+"破壊神モード":"トッポが破壊神候補の力を解放した姿。",
+"天使の力解放":"メルスが天使としての力を解放した姿。掟により消滅した。",
+"宇宙一の戦士":"神龍への願いで宇宙一の戦士となった姿。寿命と引き換えの力。",
+"最大パワー":"亀仙人が筋肉を膨らませて全力を出す姿。かめはめ波で月を消した。",
+"魔人化":"バビディの魔術で潜在能力を引き出され、額にMの刻印がついた状態。",
+"メカフリーザ":"サイボーグ化して復活したフリーザ。",
+"サイボーグ":"サイボーグ化して復活した姿。",
+"若返り":"若さを取り戻した姿。",
+"老体":"老いて力を失った姿。",
+"凶暴化":"くしゃみで性格が変わり、凶暴になるランチのもう一つの姿。",
+"サイヤマンX1":"悟天がヒーロー活動で名乗る姿。",
+"サイヤマンX2":"トランクスがヒーロー活動で名乗る姿。",
+"全力":"ジレンが全力を解放した状態。",
+"怒り":"怒りで力を解放していくブロリーの状態。",
+"暴走":"寿命を削る力に体が耐えきれず暴走するガス。",
+"合体形態":"複数の戦士が合体した姿。"
+};
+const FORM_EXCLUDE=new Set(["セルに吸収","モロに吸収","ピッコロと融合","カエル","自爆","老化","通常（怒りで上昇）","合体","界王拳×4"]);
+const FUSION_CHARS=new Set(["gotenks","vegito","anilaza"]);
+function formStageKey(c,name){
+  if(name==="通常")return FUSION_CHARS.has(c.id)?(c.id==="gotenks"?"fusion_dance":c.id==="vegito"?"potara":"fusion_other"):"normal";
+  if(name==="大猿")return"oozaru";
+  if(name.startsWith("界王拳"))return"kaioken";
+  if(name==="超サイヤ人"||name==="超ベジット")return"ssj";
+  if(name==="超ベジータ"||name==="超トランクス")return"ssj_grade";
+  if(name.startsWith("超サイヤ人2"))return"ssj2";
+  if(name==="超サイヤ人3")return"ssj3";
+  if(name==="超サイヤ人ゴッド")return"god";
+  if(name==="超サイヤ人ブルー")return"blue";
+  if(name.includes("限界突破"))return"blue_evo";
+  if(name==="超サイヤ人ロゼ")return"rose";
+  if(name==="身勝手の極意・兆")return"ui_sign";
+  if(name==="身勝手の極意")return"ui";
+  if(name==="我儘の極意")return"ue";
+  if(name==="ビースト")return"beast";
+  if(name==="オレンジピッコロ")return"orange";
+  if(name==="潜在能力解放")return"potential";
+  if(name==="ゴールデンフリーザ")return"golden";
+  if(name==="ブラックフリーザ")return"black";
+  if(name==="ケフラ"||name==="合体ザマス"||name.includes("キビトと合体")||name.includes("界王神と合体"))return"potara";
+  if(name.includes("吸収")||name==="地球融合"||name==="完全体"||name==="第二形態"&&c.id==="cell"||name==="超完全体")return"absorption";
+  if(name.includes("融合")||name==="合体形態")return"fusion_other";
+  return"";
+}
+function formCategory(c,name){
+  if(FUSION_CHARS.has(c.id)||name==="ケフラ"||name==="合体ザマス"||/合体|融合|吸収/.test(name)||name==="ブウ（吸収後）"||name==="地球融合"||(c.id==="cell"&&(name==="第二形態"||name==="完全体"||name==="超完全体")))return"fusion";
+  if(["サイヤマンX1","サイヤマンX2","凶暴化","老体","サイボーグ","メカフリーザ","仮面の男","人造人間20号"].includes(name)||(c.id==="mai"&&name==="若返り"))return"other";
+  return"transform";
+}
+function formMultLabel(c,name,stageKey,power,baseAtDebut,debut,peakVol){
+  const st=FORM_STAGE_MAP[stageKey];
+  if(st)return st[2];
+  if(name==="超サイヤ人（暴走）")return"×50超（目安）";
+  if(name==="超サイヤ人怒り")return"超サイヤ人2超え（目安）";
+  if(name==="超サイヤ人フルパワー")return"超サイヤ人を大きく超える（目安）";
+  if(name==="最大パワー")return"通常の数倍（目安）";
+  if(baseAtDebut>0&&power>baseAtDebut&&(!peakVol||peakVol<=debut+1)){const r=power/baseAtDebut;return"通常比 約×"+(r>=100?fmt(r):r.toFixed(r>=10?0:1))+"（目安）";}
+  return"形態差（目安）";
+}
+function buildFormEntry(c,name,debut){
+  const stageKey=formStageKey(c,name);
+  const matching=c.power.filter(p=>p[0]<=state.vol&&(p[6]===name||(name==="界王拳"&&p[6].startsWith("界王拳"))));
+  const debutPower=powerAt(c,debut)||powerAt(c);
+  const baseAtDebut=debutPower?debutPower.base:0;
+  let power,est,peakVol=null;
+  const override=FORM_POWER_OVERRIDE[c.id+"|"+name];
+  if(name==="通常"&&!FUSION_CHARS.has(c.id)){
+    const p=powerAt(c);power=p?p.base:0;est=p?!!p.est:true;peakVol=p?p.vol:null;
+  }else if(matching.length){
+    const peak=matching.reduce((a,p)=>p[2]>a[2]?p:a,matching[0]);
+    power=peak[2];est=!!peak[4];peakVol=peak[0];
+    if(name==="通常"&&FUSION_CHARS.has(c.id)&&c.id!=="anilaza")power=peak[1];
+  }else if(override!=null){
+    power=override;est=true;
+  }else{
+    const st=FORM_STAGE_MAP[stageKey];
+    const mult=name==="最大パワー"?1.5:st?st[3]:1;
+    power=baseAtDebut*mult;
+    const cap=debutPower?debutPower.max:power;
+    if(power>cap&&cap>baseAtDebut)power=cap;
+    if(!(power>0))power=cap||baseAtDebut;
+    est=true;
+  }
+  const sortedMatching=matching.slice().sort((a,b)=>a[0]-b[0]);
+  const debutRecord=sortedMatching.find(p=>p[0]>=debut&&p[0]<=debut+1);
+  let debutPowerValue;
+  if(name==="通常"&&!FUSION_CHARS.has(c.id))debutPowerValue=baseAtDebut;
+  else if(debutRecord)debutPowerValue=(name==="通常"&&FUSION_CHARS.has(c.id)&&c.id!=="anilaza")?debutRecord[1]:debutRecord[2];
+  else if(override!=null)debutPowerValue=override;
+  else{const st=FORM_STAGE_MAP[stageKey];debutPowerValue=baseAtDebut*(name==="最大パワー"?1.5:st?st[3]:1);
+    if(debutPower&&debutPower.vol>=debut&&debutPowerValue>debutPower.max&&debutPower.max>baseAtDebut)debutPowerValue=debutPower.max;
+    if(!(debutPowerValue>0))debutPowerValue=power;}
+  const displayName=c.id==="anilaza"&&name==="通常"?"合体形態":name;
+  return{key:c.id+"|"+name,charId:c.id,char:c,name:displayName,formName:name,debut,power,debutPower:debutPowerValue,est,peakVol,
+    category:formCategory(c,name),stageKey,multLabel:formMultLabel(c,name,stageKey,power,baseAtDebut,debut,peakVol),
+    desc:FORM_DESC[displayName]||FORM_DESC[name]||(formCategory(c,name)==="fusion"?"合体・吸収によって生まれた形態。":name==="通常"?"変身前の通常の姿。":c.name+"の形態の一つ。")};
+}
+function charFormList(c){
+  const map=new Map();
+  for(const f of c.forms){if(!map.has(f[0])||f[1]<map.get(f[0]))map.set(f[0],f[1]);}
+  for(const p of c.power){const n=p[6];if(n&&n!=="通常"&&!FORM_EXCLUDE.has(n)&&!map.has(n))map.set(n,p[0]);}
+  return[...map.entries()].map(([name,debut])=>({name,debut})).sort((a,b)=>a.debut-b.debut);
+}
+function formEntries(){
+  const list=[];
+  for(const c of debuted()){
+    for(const f of charFormList(c)){
+      if(f.debut>state.vol)continue;
+      if(f.name==="ケフラ")continue;
+      if(f.name==="通常"&&!FUSION_CHARS.has(c.id))continue;
+      list.push(buildFormEntry(c,f.name,f.debut));
+    }
+  }
+  if(state.vol>=50){
+    const caulifla=byId("caulifla");
+    const pseudo={id:"kefla",name:"ケフラ",ini:"ケ",color:caulifla?caulifla.color:"#FF9800",race:"サイヤ人",debut:50,power:[],forms:[["ケフラ",50]]};
+    list.push({key:"kefla|ケフラ",charId:"caulifla",char:pseudo,name:"ケフラ",formName:"ケフラ",debut:50,
+      power:4000000000000,debutPower:4000000000000,est:true,peakVol:null,category:"fusion",stageKey:"potara",
+      multLabel:"ポタラ合体（目安）",desc:FORM_DESC["ケフラ"]});
+  }
+  return list.filter(e=>e.power>0&&(!e.est||state.showEst)).sort((a,b)=>b.power-a.power||a.debut-b.debut);
+}
+function formLabel(e){return e.char.name+"・"+e.name;}
+function formRow(e,rank,maxPower){
+  const w=Math.max(2,scaleVal(e.power,maxPower,true)*100);
+  const medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank;
+  return `<div class="formrow" onclick="openFormDetail('${e.key}')" role="button" tabindex="0">${rank?`<span class="rank num ${rank<=3?"medal":""}">${medal}</span>`:""}${avatar(e.char,36)}<div class="grow"><div class="row"><span class="formname grow">${esc(formLabel(e))}</span><span class="powernum num">${fmt(e.power)}</span></div><div class="formmeta">${esc(e.multLabel)}・登場 ${volName(e.debut)}${e.peakVol&&e.peakVol!==e.debut?"・最大記録 "+volName(e.peakVol):""}</div><div class="barwrap"><div class="bar" style="width:${w}%"></div></div><div><span class="badge ${e.category==="fusion"?"off":""}">${e.category==="fusion"?"融合・吸収":e.category==="other"?"その他":"変身"}</span><span class="badge ${e.est?"est":"off"}">${e.est?"推定・考察値":"公式値"}</span></div></div></div>`;
+}
+function formNote(){return `<p class="small">戦闘力は読了巻までにその形態で記録された最大値です。記録がない形態は通常値×倍率の目安から推定しています。超編は公式値がないため相対比較用の考察値です。${state.showEst?"":"考察値OFFのため、公式値の形態のみ表示しています。"}</p>`;}
+function formRankingCard(){
+  const all=formEntries();
+  const cat=state.form.cat||"all";
+  const list=cat==="all"?all:all.filter(e=>e.category===cat);
+  const shown=state.form.showAll?list:list.slice(0,30);
+  const max=Math.max(10,...list.map(e=>e.power));
+  const chip=(v,label)=>`<button class="chip ${cat===v?"on":""}" onclick="state.form.cat='${v}';save();render()">${label}</button>`;
+  return `<section class="card"><div class="row"><h2 class="grow">形態別ランキング</h2><span class="badge off">${volName(state.vol)}時点</span></div>
+  <div class="arcchips">${chip("all","すべて")}${chip("transform","変身")}${chip("fusion","融合・吸収")}${chip("other","その他")}</div>
+  ${formNote()}
+  <p class="small">上位${shown.length}形態／対象${list.length}形態。行をタップすると形態の説明が見られます。</p>
+  ${shown.length?`<div class="charlist">${shown.map((e,i)=>formRow(e,i+1,max)).join("")}</div>`:'<p class="muted">該当する形態がありません。</p>'}
+  ${list.length>30?`<button class="btn ghost showmore" onclick="state.form.showAll=!state.form.showAll;save();render()">${state.form.showAll?"上位30形態に戻す":"全"+list.length+"形態を表示"}</button>`:""}</section>`;
+}
+function formCompareCard(){
+  const list=formEntries();
+  if(!list.length)return `<section class="card"><h2>形態比較</h2><p class="muted">比較できる形態がありません。</p></section>`;
+  let a=list.find(e=>e.key===state.form.a)||list[0];
+  let b=list.find(e=>e.key===state.form.b&&e.key!==a.key)||list.find(e=>e.key!==a.key)||list[0];
+  state.form.a=a.key;state.form.b=b.key;
+  const opts=sel=>list.map(e=>`<option value="${esc(e.key)}" ${e.key===sel?"selected":""}>${esc(formLabel(e))}（${fmt(e.power)}）</option>`).join("");
+  const ratio=Math.max(a.power,b.power)/Math.max(1,Math.min(a.power,b.power));
+  const stronger=a.power===b.power?"互角":(a.power>b.power?formLabel(a):formLabel(b))+"が約×"+(ratio>=1000?fmt(ratio):ratio.toLocaleString("ja-JP",{maximumFractionDigits:2}))+"強い";
+  const box=e=>`<div class="vsbox" onclick="openFormDetail('${e.key}')" role="button" tabindex="0">${avatar(e.char,44)}<b>${esc(formLabel(e))}</b><span class="powernum num">${fmt(e.power)}</span><div class="formmeta">${esc(e.multLabel)}<br>登場 ${volName(e.debut)}<br>${e.est?"推定・考察値":"公式値"}</div></div>`;
+  return `<section class="card"><h2>形態比較</h2>
+  <div class="formctl"><div><label>形態A</label><select onchange="state.form.a=this.value;save();render()">${opts(a.key)}</select></div>
+  <div><label>形態B</label><select onchange="state.form.b=this.value;save();render()">${opts(b.key)}</select></div></div>
+  <div class="vsgrid">${box(a)}<span class="vsmark">VS</span>${box(b)}</div>
+  <div class="statbox" style="margin-top:10px"><span>戦闘力の差</span><b class="num" style="font-size:15px">${esc(stronger)}</b><span>倍率は通常比の目安です。超編は相対比較用の考察値です。</span></div></section>`;
+}
+function formStageCandidates(list,stageKey){
+  return list.filter(e=>e.stageKey===stageKey
+    ||(stageKey==="fusion_dance"&&e.charId==="gotenks")
+    ||(stageKey==="potara"&&(e.charId==="vegito"||e.key==="kefla|ケフラ"||e.formName==="合体ザマス"||e.formName.includes("キビトと合体")||e.formName.includes("界王神と合体"))));
+}
+function formStageBestCard(){
+  const list=formEntries();
+  const rows=FORM_STAGES.filter(st=>st[4]<=state.vol&&st[0]!=="normal").map(st=>{
+    const best=formStageCandidates(list,st[0]).sort((a,b)=>b.power-a.power)[0];
+    return best?{st,best}:null;
+  }).filter(Boolean);
+  const max=Math.max(10,...rows.map(r=>r.best.power));
+  return `<section class="card"><h2>形態の段階ごとの最強</h2>
+  <p class="small">形態の段階ごとに、読了巻までで最も強い形態です。</p>
+  ${rows.length?rows.map(r=>`<div class="formrow" onclick="openFormDetail('${r.best.key}')" role="button" tabindex="0"><div class="grow"><div class="row"><span class="formname grow">${esc(r.st[1])}</span><span class="powernum num">${fmt(r.best.power)}</span></div><div class="formmeta">最強：${esc(formLabel(r.best))}・${esc(r.st[2])}・登場 ${volName(r.best.debut)}</div><div class="barwrap"><div class="bar" style="width:${Math.max(2,scaleVal(r.best.power,max,true)*100)}%"></div></div></div></div>`).join(""):'<p class="muted">該当する段階がありません。</p>'}</section>`;
+}
+function formMultiplierCard(){
+  const list=formEntries();
+  const rows=FORM_STAGES.filter(st=>st[4]<=state.vol).map(st=>{
+    const inStage=formStageCandidates(list,st[0]);
+    const best=inStage.sort((a,b)=>b.power-a.power)[0];
+    return{st,count:inStage.length,best};
+  });
+  return `<section class="card"><h2>変身の倍率一覧</h2>
+  <p class="small">倍率は通常時を基準にした目安です。${state.vol>=43?"神の気をまとう形態以降は通常時の定義が変わるため、戦闘力の単純な積とは一致しません。":""}</p>
+  ${rows.map(r=>`<div class="rankrow"><div class="grow"><b>${esc(r.st[1])}</b><div class="formmeta">${esc(r.st[5])}・初登場 ${volName(r.st[4])}${r.count?"・対象"+r.count+"形態":""}${r.best?"・最強 "+esc(formLabel(r.best)):""}</div></div><b class="num" style="white-space:nowrap">${esc(r.st[2])}</b></div>`).join("")}</section>`;
+}
+function formTimelineCard(){
+  const list=formEntries().slice().sort((a,b)=>a.debut-b.debut||b.debutPower-a.debutPower);
+  let running=0;const records=[];
+  for(const e of list){if(e.debutPower>running){running=e.debutPower;records.push(e);}}
+  const W=340,H=190,P=38;
+  const max=Math.max(10,running);
+  const X=v=>P+(v-1)/Math.max(1,state.vol-1)*(W-P-10);
+  const Y=val=>H-26-(Math.log10(Math.max(1,val))/Math.log10(max))*(H-52);
+  let grid="";
+  for(let i=0;i<=4;i++){const y=26+i*(H-52)/4;grid+=`<line x1="${P}" y1="${y}" x2="${W-10}" y2="${y}" stroke="#243042"/><text x="2" y="${y+3}" fill="#93A4B8" font-size="9">${fmt(Math.pow(10,Math.log10(max)*(1-i/4)))}</text>`;}
+  let pts=`${X(1)},${Y(records.length?records[0].debutPower:1)}`;
+  let cur=records.length?records[0].debutPower:1;
+  for(const e of records){pts+=` ${X(e.debut)},${Y(cur)} ${X(e.debut)},${Y(e.debutPower)}`;cur=e.debutPower;}
+  pts+=` ${X(state.vol)},${Y(cur)}`;
+  const dots=records.map(e=>`<circle cx="${X(e.debut)}" cy="${Y(e.debutPower)}" r="3.5" fill="#FF9800"><title>${esc(formLabel(e))} ${fmt(e.debutPower)}</title></circle>`).join("");
+  const recent=list.slice().sort((a,b)=>b.debut-a.debut||b.power-a.power).slice(0,8);
+  const rmax=Math.max(10,...recent.map(e=>e.power));
+  return `<section class="card"><h2>形態の登場と最大戦闘力の推移</h2>
+  <p class="small">新しい形態が登場するたびに、登場時点の戦闘力（推定含む）で最大値がどう伸びたかを示します（Logスケール）。点は記録を更新した形態です。</p>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="形態の最大戦闘力の推移">${grid}<polyline fill="none" stroke="#FF9800" stroke-width="2.5" points="${pts}"/>${dots}<text x="${P}" y="${H-6}" fill="#93A4B8" font-size="9">原作1巻</text><text x="${W-56}" y="${H-6}" fill="#93A4B8" font-size="9">${volName(state.vol)}</text></svg>
+  <h3>記録を更新した形態</h3>
+  ${records.map(e=>`<div class="rankrow" onclick="openFormDetail('${e.key}')" style="cursor:pointer"><span class="rank num" style="width:auto">${volShort(e.debut)}</span><span class="grow">${esc(formLabel(e))}</span><b class="num">${fmt(e.debutPower)}</b></div>`).join("")||'<p class="muted">該当なし</p>'}
+  <h3>直近に登場した形態</h3>
+  ${recent.length?recent.map(e=>formRow(e,0,rmax)).join(""):'<p class="muted">該当なし</p>'}</section>`;
+}
+function openFormDetail(key){
+  let e=formEntries().find(x=>x.key===key);
+  if(!e){
+    const [cid,...rest]=key.split("|");const name=rest.join("|");const c=byId(cid);
+    if(!c||c.debut>state.vol)return;
+    const f=charFormList(c).find(x=>x.name===name);
+    if(!f||f.debut>state.vol)return;
+    e=buildFormEntry(c,name,f.debut);
+  }
+  const showPower=!e.est||state.showEst;
+  openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><div class="row">${avatar(e.char,64)}<div><h2>${esc(formLabel(e))}</h2><div><span class="badge ${e.category==="fusion"?"off":""}">${e.category==="fusion"?"融合・吸収":e.category==="other"?"その他":"変身"}</span><span class="badge ${e.est?"est":"off"}">${e.est?"推定・考察値":"公式値"}</span></div></div></div>
+  <p class="muted">${esc(e.desc)}</p>
+  <dl class="kv"><dt>登場</dt><dd>${volName(e.debut)}</dd><dt>戦闘力</dt><dd class="num">${showPower?fmt(e.power):"考察値非表示"}${e.peakVol?"（最大記録："+volName(e.peakVol)+"）":""}</dd><dt>倍率</dt><dd>${esc(e.multLabel)}</dd><dt>分類</dt><dd>${e.category==="fusion"?"融合・吸収":e.category==="other"?"その他":"変身"}</dd></dl>
+  <p class="small">戦闘力は読了巻までにその形態で記録された最大値です。記録がない形態は推定です。超編は公式値がないため相対比較用の考察値です。</p>
+  <button class="btn ghost" onclick="openChar('${e.charId}')">${esc(byId(e.charId)?byId(e.charId).name:e.char.name)}の詳細へ</button>`);
+}
+function charFormListHtml(c){
+  const forms=charFormList(c);
+  const visible=forms.filter(f=>f.debut<=state.vol);
+  const hidden=forms.length-visible.length;
+  const entries=visible.map(f=>f.name==="ケフラ"?formEntries().find(e=>e.key==="kefla|ケフラ")||buildFormEntry(c,f.name,f.debut):buildFormEntry(c,f.name,f.debut));
+  const max=Math.max(10,...entries.map(e=>e.power));
+  const rows=entries.map(e=>{
+    const showPower=!e.est||state.showEst;
+    return `<div class="formrow" onclick="openFormDetail('${e.key}')" role="button" tabindex="0"><div class="grow"><div class="row"><span class="formname grow">${esc(e.name)}</span><span class="powernum num">${showPower?fmt(e.power):"考察値非表示"}</span></div><div class="formmeta">${esc(e.multLabel)}・登場 ${volName(e.debut)}${e.est?"・推定":""}</div>${showPower?`<div class="barwrap"><div class="bar" style="width:${Math.max(2,scaleVal(e.power,max,true)*100)}%"></div></div>`:""}</div></div>`;
+  }).join("");
+  return `<h3>形態リスト（戦闘力・倍率）</h3>${rows||'<p class="muted">形態がありません。</p>'}${hidden?`<p class="small">未登場の形態が${hidden}件あります（???）。</p>`:""}<p class="small">形態をタップすると説明が見られます。戦闘力はその形態で記録された最大値で、記録がない形態は推定です。</p>`;
+}
+
 /* ===== Stats ===== */
 function lineChart(){const ids=["goku","vegeta","gohan","piccolo","krillin"].filter(id=>byId(id).debut<=state.vol);
 const W=340,H=190,P=34;let max=10;const series=ids.map(id=>{const c=byId(id),pts=[];for(let v=c.debut;v<=state.vol;v++){const p=powerAt(c,v);if(powerVisible(p)){pts.push([v,p.max]);max=Math.max(max,p.max);}}return{c,pts};});
@@ -622,7 +956,7 @@ const mults=[["normal",1,"通常 ×1",1],["oozaru",10,"大猿 ×10",1],["ssj",50
 let multOpt=mults.find(m=>m[0]===state.sim.multId)||mults.find(m=>m[1]===state.sim.mult)||mults[0];
 state.sim.multId=multOpt[0];state.sim.mult=multOpt[1];
 const result=(base+(pp?pp.base:0))*state.sim.mult*state.sim.kaioken;
-return `<section class="card"><div class="row"><h2 class="grow">戦闘力インフレ曲線</h2><label class="toggle">Log<input type="checkbox" ${state.statsLog?"checked":""} onchange="state.statsLog=this.checked;save();render()"></label></div>${lineChart()}</section>
+return formStageBestCard()+formTimelineCard()+formMultiplierCard()+`<section class="card"><div class="row"><h2 class="grow">戦闘力インフレ曲線</h2><label class="toggle">Log<input type="checkbox" ${state.statsLog?"checked":""} onchange="state.statsLog=this.checked;save();render()"></label></div>${lineChart()}</section>
 <section class="card"><h2>戦闘力 × 特殊能力・技術</h2>${scatter()}</section>
 <section class="card"><h2>変身・倍率シミュレーター</h2>
 <label class="small">ベースキャラ（${volName(state.vol)}時点）</label><select onchange="state.sim.char=this.value;save();render()">${debuted().map(c=>`<option value="${c.id}" ${c.id===simChar.id?"selected":""}>${esc(c.name)}（${fmt(powerAt(c).base)}）</option>`).join("")}</select>
@@ -631,7 +965,7 @@ ${state.vol>=18?`<label class="small">界王拳 ×<span id="kkLabel">${state.sim
 <label class="small">合体パートナー（任意）</label><select onchange="state.sim.partner=this.value;save();render()"><option value="">なし</option>${debuted().filter(c=>c.id!==simChar.id).map(c=>`<option value="${c.id}" ${state.sim.partner===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
 <div class="statbox" style="margin-top:12px"><span>試算戦闘力</span><b class="num" style="color:var(--orange2)">${fmt(result)}</b><span>${esc(simChar.name)}${partner?" + "+esc(partner.name):""} ×${state.sim.mult}${state.vol>=18?" ×界王拳"+state.sim.kaioken:""}</span></div></section>
 <section class="card"><h2>作品統計ランキング（${volName(state.vol)}まで）</h2>${ranking("wins","勝利数")}${ranking("deaths","死亡回数")}${ranking("revivals","ドラゴンボールでの復活回数")}<p class="small">勝利・死亡・復活の回数は作中描写をもとにした集計の目安です。</p></section>${wishArchive()}`;}
-function renderPower(){return powerRanking();}
+function renderPower(){return powerRanking()+formRankingCard()+formCompareCard();}
 /* ===== Encyclopedia ===== */
 function uniq(key){return [...new Set(debuted().map(c=>key==="aff"?powerAt(c).aff:c[key]))].sort();}
 function dexList(){const f=state.filters;return debuted().filter(c=>{const p=powerAt(c);return(!f.race||c.race===f.race)&&(!f.aff||p.aff===f.aff)&&(!f.master||c.master===f.master)&&(!f.q||c.name.includes(f.q));});}
@@ -669,7 +1003,7 @@ function openChar(id){const c=byId(id);if(!c||c.debut>state.vol)return;const p=p
 const forms=c.forms.map(f=>f[1]<=state.vol?`<span class="badge off">${esc(f[0])}（${volName(f[1])}）</span>`:`<span class="badge">???</span>`).join('<span class="arrow">→</span>');
 openSheet(`<button class="iconbtn close" onclick="closeModal()">×</button><div class="row">${avatar(c,64)}<div><h2>${esc(c.name)}</h2><div>${badges(c,p)}</div></div></div>
 <dl class="kv"><dt>初登場</dt><dd>${volName(c.debut)}</dd><dt>現在巻の戦闘力</dt><dd class="num">${powerVisible(p)?fmt(p.base)+(p.max>p.base?"（最大 "+fmt(p.max)+"）":""):"考察値非表示"}</dd><dt>所属</dt><dd>${esc(p.aff)}</dd><dt>生死</dt><dd>${p.alive?"生存":"死亡"}</dd><dt>形態</dt><dd>${esc(p.form)}</dd><dt>師匠ライン</dt><dd>${esc(c.master)}</dd><dt>技術評価</dt><dd class="num">${c.tech} / 100</dd><dt>戦績</dt><dd>勝利${st.wins}回・死亡${st.deaths}回・復活${st.revivals}回</dd></dl>
-<h3>変身ツリー</h3><div class="formtree">${forms}</div>
+<h3>変身ツリー</h3><div class="formtree">${forms}</div>${charFormListHtml(c)}
 <h3>代表的な必殺技</h3><p class="muted">${c.moves.map(esc).join(" / ")}</p>
 <h3>師弟・ライバル関係</h3><ul class="list">${c.relations.filter(r=>r[0]<=state.vol).map(r=>`<li>${esc(r[1])}（${volName(r[0])}〜）</li>`).join("")||"<li>—</li>"}</ul>
 ${c.quoteVol<=state.vol?`<h3>名セリフ</h3><p class="muted">「${esc(c.quote)}」</p>`:""}
@@ -684,15 +1018,15 @@ function openSettings(){openSheet(`<button class="iconbtn close" onclick="closeM
 <div class="btnrow"><button class="btn green" onclick="exportData()">JSONエクスポート</button><label class="btn ghost" style="text-align:center">JSONインポート<input type="file" accept="application/json" hidden onchange="importData(this)"></label></div>
 <button class="btn danger" style="margin-top:10px" onclick="resetData()">データリセット</button>
 <p class="small">読了巻数・設定はこの端末のlocalStorageに自動保存されます。インポートは既存データとマージします。</p>`);}
-function exportData(){const data={app:"DRAGON BALL LOG",version:2,exportedAt:new Date().toISOString(),vol:state.vol,maxVol:state.maxVol,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,homeAll:state.homeAll};
+function exportData(){const data={app:"DRAGON BALL LOG",version:2,exportedAt:new Date().toISOString(),vol:state.vol,maxVol:state.maxVol,logScale:state.logScale,statsLog:state.statsLog,showEst:state.showEst,history:state.history,stage:state.stage,filters:state.filters,sim:state.sim,rank:state.rank,form:state.form,homeAll:state.homeAll};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="dragon-ball-log.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function importData(input){const file=input.files&&input.files[0];if(!file)return;file.text().then(t=>{const d=JSON.parse(t);
-if(!d||typeof d!=="object")throw new Error("invalid");if(d.vol)state.vol=Math.max(state.vol,Math.min(MAX_VOL,+d.vol));state.maxVol=Math.max(state.maxVol||state.vol,state.vol,Math.min(MAX_VOL,+d.maxVol||0));if(d.rank&&typeof d.rank==="object")state.rank={...state.rank,...d.rank};if(typeof d.homeAll==="boolean")state.homeAll=d.homeAll;if(typeof d.showEst==="boolean")state.showEst=d.showEst;
+if(!d||typeof d!=="object")throw new Error("invalid");if(d.vol)state.vol=Math.max(state.vol,Math.min(MAX_VOL,+d.vol));state.maxVol=Math.max(state.maxVol||state.vol,state.vol,Math.min(MAX_VOL,+d.maxVol||0));if(d.rank&&typeof d.rank==="object")state.rank={...state.rank,...d.rank};if(d.form&&typeof d.form==="object")state.form={...state.form,...d.form};if(typeof d.homeAll==="boolean")state.homeAll=d.homeAll;if(typeof d.showEst==="boolean")state.showEst=d.showEst;
 if(typeof d.logScale==="boolean")state.logScale=d.logScale;if(typeof d.statsLog==="boolean")state.statsLog=d.statsLog;
 if(Array.isArray(d.history)){const seen=new Set(state.history.map(h=>h.date+"|"+h.name+"|"+h.power));d.history.forEach(h=>{const k=h.date+"|"+h.name+"|"+h.power;if(!seen.has(k)){state.history.push(h);seen.add(k);}});}
 save();closeModal();render();alert("インポートしました（既存データとマージ済み）");}).catch(()=>alert("JSONを読み込めませんでした"));}
 function resetData(){if(!confirm("読了巻数・設定をリセットしますか？"))return;const history=state.history;localStorage.removeItem(KEY);
-state={vol:42,maxVol:42,tab:"power",logScale:true,statsLog:true,showEst:true,homeAll:false,history,stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false}};save();closeModal();render();}
+state={vol:42,maxVol:42,tab:"power",logScale:true,statsLog:true,showEst:true,homeAll:false,history,stage:"地球",filters:{race:"",aff:"",master:"",q:""},sim:{char:"goku",mult:50,multId:"ssj",kaioken:1,partner:""},rank:{mode:"all",axis:"max",alive:false},form:{a:"",b:"",cat:"all",showAll:false}};save();closeModal();render();}
 /* ===== Shell ===== */
 const TABS=[["power","▦","戦闘力"],["stats","▤","統計"],["dex","▥","キャラ図鑑"],["map","◎","レーダー地図"]];
 function goTab(tab){state.tab=tab;save();render();window.scrollTo({top:0});}
@@ -713,7 +1047,7 @@ window.addEventListener("pagehide",flushSave);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSave();});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 }
-globalThis.__DBL={CHARS,VOLUMES,SPOTS,WISHES,ARCS,MAX_VOL,TABS,state,powerAt,statsAt,debuted,renderPower,renderStats,renderDex,renderMap,wishArchive,arcOf,volName,powerRanking,setVol,commitVol,syncVolUI,render,goTab,visibleArcs,renderArcChips};
+globalThis.__DBL={CHARS,VOLUMES,SPOTS,WISHES,ARCS,MAX_VOL,TABS,state,powerAt,statsAt,debuted,renderPower,renderStats,renderDex,renderMap,wishArchive,arcOf,volName,powerRanking,setVol,commitVol,syncVolUI,render,goTab,visibleArcs,renderArcChips,formEntries,formRankingCard,formCompareCard,formStageBestCard,formMultiplierCard,formTimelineCard,charFormListHtml,openFormDetail,buildFormEntry};
 </script>
 </body>
 </html>
